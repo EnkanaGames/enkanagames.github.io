@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>いえデイズのカレンダーへの招待</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.join { display: block; margin: 24px 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--accent); color: #fff; font-size: 1.1rem; font-weight: bold; text-align: center; text-decoration: none; }
+.join[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<!-- 招待のリンク：https://enkanagames.github.io/iedays/join/?openExternalBrowser=1#{iCloud の招待のリンク}
+     openExternalBrowser=1 で、LINE の中のブラウザではなく Safari で開く。
+     iCloud のリンクは # のあとにあるので、このサイトのサーバーには送られない。 -->
+<h1>いえデイズのカレンダーへの招待</h1>
+<p class="lead">いえデイズのカレンダーに招待されています。下のボタンを押すと、いえデイズで参加できます。</p>
+<a id="join" class="join" href="#">いえデイズで参加する</a>
+<p id="bad" hidden>招待のリンクが正しくありません。招待した人に、もう一度リンクを送ってもらってください。</p>
+<p>まだいえデイズを入れていないときは、先に App Store からいえデイズを入れてから、もう一度このリンクを開いてください。</p>
+<p class="small">招待のリンクは、1つで1人だけ参加できます。参加できないときは、招待した人に新しいリンクを送ってもらってください。</p>
+
+<section class="en" lang="en">
+<h2>English</h2>
+<p>You are invited to a calendar in いえデイズ (IeDays). Tap いえデイズで参加する above to join in the app. If the app is not installed yet, install it from the App Store first, then open this link again. Each invitation link can be used by one person only.</p>
+</section>
+
+<p class="small"><a href="../">いえデイズ</a>　© 2026 EnkanaGames</p>
+</main>
+<script>
+(function () {
+  var shareURL = "";
+  try { shareURL = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  var join = document.getElementById("join");
+  if (/^https:\/\/www\.icloud\.com\/share\//.test(shareURL)) {
+    join.href = "iedays://join?url=" + encodeURIComponent(shareURL);
+  } else {
+    join.hidden = true;
+    document.getElementById("bad").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
