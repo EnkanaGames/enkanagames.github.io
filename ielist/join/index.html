@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>いえリストの家族への招待</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.join { display: block; margin: 24px 0 8px; padding: 14px 16px; border-radius: 14px; background: var(--link); color: #fff; font-size: 1.1rem; font-weight: 700; text-align: center; text-decoration: none; }
+.join[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.join[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>いえリストの家族への招待</h1>
+<p class="lead">家族から、いえリストの家への招待が届いています。下のボタンを押すと、いえリストが開いて、家族に参加できます。</p>
+<a id="join" class="join" href="#" aria-disabled="true">いえリストで参加する</a>
+<p id="error" class="small" hidden>招待のリンクが正しくありません。届いたリンクを、もう一度そのまま開いてください。</p>
+
+<h2>アプリが開かないとき</h2>
+<p>先に App Store から いえリスト を入れてから、もう一度このリンクを開いてください。</p>
+<p>iPhone の「設定」で iCloud にサインインしていることも確かめてください。</p>
+
+<h2>参加できなかったとき</h2>
+<p>招待のリンクは、1つで1人が参加できます。家を作った人に、新しいリンクを送ってもらってください。</p>
+
+<p class="small"><a href="../">いえリストについて</a>・<a href="../support.html">サポート</a></p>
+</main>
+<script>
+// 招待のリンク（iCloud の使い捨てのリンク）は、# のあとに入っている。# のあとは、このページのサーバーには送られない
+(function () {
+  var link = "";
+  try { link = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  var url = null;
+  try { url = new URL(link); } catch (e) {}
+  var ok = url && url.protocol === "https:" && url.hostname === "www.icloud.com" && url.pathname.indexOf("/share/") === 0;
+  var button = document.getElementById("join");
+  if (ok) {
+    button.href = "ielist://join?url=" + encodeURIComponent(link);
+    button.removeAttribute("aria-disabled");
+  } else {
+    // 押しても何も起きないボタンは出さない
+    button.hidden = true;
+    document.getElementById("error").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
