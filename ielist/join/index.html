@@ -33,12 +33,15 @@
 (function () {
   var link = "";
   try { link = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  // t はリンクを作った日時（秒）。アプリに渡し、7日たっていたらアプリが参加しない
+  var made = (location.search.match(/[?&]t=(\d+)/) || [])[1];
+  var t = made ? "&t=" + made : "";
   var url = null;
   try { url = new URL(link); } catch (e) {}
   var ok = url && url.protocol === "https:" && url.hostname === "www.icloud.com" && url.pathname.indexOf("/share/") === 0;
   var button = document.getElementById("join");
   if (ok) {
-    button.href = "ielist://join?url=" + encodeURIComponent(link);
+    button.href = "ielist://join?url=" + encodeURIComponent(link) + t;
     button.removeAttribute("aria-disabled");
   } else {
     // 押しても何も起きないボタンは出さない

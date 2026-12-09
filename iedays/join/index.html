@@ -35,9 +35,12 @@
 (function () {
   var shareURL = "";
   try { shareURL = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  // t はリンクを作った日時（秒）。アプリに渡し、7日たっていたらアプリが参加しない
+  var made = (location.search.match(/[?&]t=(\d+)/) || [])[1];
+  var t = made ? "&t=" + made : "";
   var join = document.getElementById("join");
   if (/^https:\/\/www\.icloud\.com\/share\//.test(shareURL)) {
-    join.href = "iedays://join?url=" + encodeURIComponent(shareURL);
+    join.href = "iedays://join?url=" + encodeURIComponent(shareURL) + t;
   } else {
     join.hidden = true;
     document.getElementById("bad").hidden = false;
