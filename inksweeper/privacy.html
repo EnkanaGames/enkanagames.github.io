@@ -1,0 +1,231 @@
+<!doctype html>
+<!--
+  インクスイーパーのプライバシーポリシー（2026-12-03 の下書き。2026-12-09 に 1.0.0 から広告と課金を入れることに合わせて書きなおし。
+  ゲームのコードと Project Settings を読んで書いた）。
+  ・保存：PlayerPrefs だけ（Store.cs の inksweeper.settings / records / game / ads、BoardStock.cs の inksweeper.stock）。
+    inksweeper.ads は 遊んだ盤の数（全画面広告の決まり。2026-12-10 から 途中でやめた盤も数える）と 広告をなくすを買ったか。
+  ・広告：Google Mobile Ads（AdMob）と UMP（Scripts/Ads/AdMobAdService.cs）。ATT（Plugins/iOS/InkSweeperTracking.mm）。上限 G。
+    広告をなくすを買った人は、次の起動から 広告の部品を動かさない（Ads.Init が StubAdService を使う）。
+  ・課金：Unity IAP（Scripts/Purchasing/UnityIapShop.cs）。買い切りの inksweeper.noads（300 円）。
+    Unity IAP が購入の各段階を Unity に送ることは、インクムシの privacy.html の「2」と同じ書き方にした。
+  ・Unity エンジンの診断（ProjectSettings/UnityConnectSettings.asset の m_EngineDiagnosticsEnabled: 1）はオン。だから「2」を書いている。
+    オフにした場合は「2」を消し、「6」「7」の Unity の診断の所も消す（AppStore/HOSTING_JP.md の「メモ」）。
+  ・制定日は 2026-12-10（オーナーが決めた。前は 12-14 の予定だった。日本語と英語の 2 か所）。改定日は書かない（初めて公開するので。同じ日 オーナー「改定日をなくして」）。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インクスイーパー プライバシーポリシー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← インクスイーパー</a></p>
+<h1>インクスイーパー プライバシーポリシー</h1>
+<p class="date">制定日：2026年12月10日　／　<a href="#en">English</a></p>
+
+<p>EnkanaGames（以下「開発者」）は、iPhone・iPad向けゲームアプリ「インクスイーパー」（英語名 INKSWEEPER、以下「本アプリ」）における利用者の情報の取り扱いについて、以下のとおり定めます。本ポリシーは、本アプリのタイトル画面の「クレジット」のカードにある「プライバシーポリシー」のボタンからも開けます。</p>
+
+<h2>1. 本アプリが集める情報</h2>
+<p>開発者は、本アプリで、氏名・メールアドレス・連絡先・写真など、利用者が誰か分かる情報を集めていません。本アプリには、会員登録やログイン、ランキング、ほかの利用者とのやりとりの機能はありません。ゲームのために開発者のサーバーと通信することもありません。</p>
+<p>次の情報は、利用者の端末の中にだけ保存されます。開発者に送ることはありません。</p>
+<ul>
+<li>設定（サウンド、色の形、ダークモード、言語、選んでいる盤の大きさ、おおきい盤のズーム、あそびかた・チュートリアルを見たかどうか）</li>
+<li>むずかしさと盤の大きさごとの記録（遊んだ回数、クリアした回数、いちばん速いクリアのタイム、続けてクリアした回数）</li>
+<li>遊んでいる途中の盤（「つづきから」で続けるため）</li>
+<li>すぐに遊び始められるよう、端末の中で先に作っておいた盤</li>
+<li>遊んだ盤の数（全画面広告を出すタイミングのため）と、「広告をなくす」を購入したかどうか</li>
+</ul>
+<p>本アプリが外部に送る情報は、下の「2」（Unity エンジンの診断）、「3」（広告）、「4」（アプリ内の購入）に書いたものだけです。一覧は「6」にまとめています。</p>
+
+<h2>2. Unity エンジンの診断の機能</h2>
+<p>本アプリはゲームエンジン「Unity」で開発しており、Unity エンジンの診断の機能を使っています。この機能は、アプリが異常終了したときのクラッシュの情報（直前のログの数行を含み、次にアプリを起動したときに送ります）、エラーの情報、動作の速さなどの性能の情報、アプリの起動や終了の記録を、端末の情報（機種、OS のバージョン、言語の設定、CPU・GPU・メモリなどの性能の情報など）や Unity の仕組みが使う識別子とともに、Unity Technologies に送ります。不具合を見つけて直すためのものです。</p>
+<p>これらの情報には、氏名やメールアドレスなど、利用者が誰か分かる情報は入っていません。通信のときには、Unity Technologies のサーバーに IP アドレスが届きます。開発者は、Unity Technologies が集計した情報を、不具合の調査のために見ることがあります。</p>
+
+<h2>3. 広告について</h2>
+<p>本アプリは、Google LLC の広告サービス「Google AdMob」で広告を表示します。また、法律で同意が必要な地域（欧州経済領域・英国・スイス）では、Google の同意管理の仕組み（User Messaging Platform）で同意をおたずねします（くわしくは下の「5」をご覧ください）。</p>
+<p>本アプリが表示する広告は、次の3つです。</p>
+<ul>
+<li><strong>バナー広告</strong>：画面のいちばん下の帯に、いつも表示します（タイトル、遊ぶ画面、結果の札）。</li>
+<li><strong>全画面広告</strong>：盤を離れるとき（結果の札、または途中でやめるときの「ひとやすみ」から「あたらしい盤」「タイトルへ」で進むとき）だけ表示します。インストールしてから最初の2つの盤では表示せず、3つめの盤からは毎回表示します（同じ盤で表示するのは1回だけです）。チュートリアルのあと、起動したとき、遊んでいる途中には表示しません。</li>
+<li><strong>リワード広告</strong>（最後まで見るとヒントなどが使える動画などの広告）：1つの盤の2回目・3回目のヒントと、おしまいの札の「広告を見て 1 手もどす」で、利用者がボタンを押したときだけ表示します。見るかどうかは利用者が選べます。</li>
+</ul>
+<p>「広告をなくす」（下の「4」）を購入すると、バナー広告と全画面広告は表示されなくなり、ヒントと「1 手もどす」も広告なしで使えます。購入したあとは、次に本アプリを起動したときから、広告の部品を動かさず、広告のための情報も送りません。</p>
+<p>広告の表示のために、本アプリに組み込まれた Google のソフトウェアが、次の情報を Google に送信することがあります。</p>
+<ul>
+<li>広告ID（IDFA）：トラッキングを許可した場合のみ</li>
+<li>アプリごとの識別子（IDFV）</li>
+<li>IPアドレスと、そこから推定されるおおよその位置（市区町村程度）</li>
+<li>端末の機種、OS のバージョン、言語などの端末の情報</li>
+<li>アプリの起動や、広告の表示・タップなどの操作の情報</li>
+<li>アプリの動作やクラッシュに関する情報</li>
+<li>広告に関する同意の画面で選んだ内容（同意の画面が表示される地域のみ）</li>
+</ul>
+<p>これらの情報は、広告の配信、効果の測定、不正の防止、分析に使われます。トラッキングを許可した場合は、利用者の興味に合わせた広告（パーソナライズ広告）が表示されることがあります（欧州経済領域・英国・スイスでは、同意の画面で選んだ内容にも従います）。開発者がこれらの情報を受け取って、利用者を特定することはありません。</p>
+<p>Google による情報の取り扱いは、次のページをご覧ください。</p>
+<ul>
+<li><a href="https://policies.google.com/privacy?hl=ja">Google プライバシーポリシー</a></li>
+<li><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のパートナーのサイトやアプリを使用する際の Google によるデータ使用</a></li>
+</ul>
+
+<h2>4. アプリ内の購入について</h2>
+<p>本アプリでは、App Store のアプリ内課金で「広告をなくす」（買い切り。日本では300円）を購入できます。購入と支払いは Apple が行います。開発者が、カード番号・Apple ID・住所などの支払いの情報を受け取ることはありません。</p>
+<p>購入が済んだかを確かめて「広告をなくす」を届けるために、本アプリは、商品の種類と購入の記録を端末の中で読み取り、購入したことを端末に保存します。この情報を開発者のサーバーに送ることはありません。アプリを入れ直したときや、新しい iPhone・iPad では、「せってい」→「広告をなくす」→「購入を復元」で、同じ Apple アカウントの購入をもう一度届けられます。</p>
+<p>購入に使う Unity の部品（Unity IAP）は、購入の各段階（購入のボタンを押したとき、購入が済んだとき、失敗・取り消しのとき）で、商品の種類・名前・価格・通貨・数量・取引ID と、Apple の購入の証明（レシートと署名された取引の情報。App Store の国・地域を含みます）を、上の「2」の端末の情報や識別子とともに Unity Technologies に送ります。Unity Technologies は、これらを購入の処理と、同社のサービスの分析・改善に使います。購入の情報は、Apple のプライバシーポリシーに従っても取り扱われます。</p>
+
+<h2>5. トラッキングと、利用者が選べること</h2>
+<ul>
+<li>タイトル画面が表示されているときに一度だけ（はじめて遊ぶときは、チュートリアルのあと）、他社のアプリやWebサイトをまたいだトラッキングを許可するかどうかを、iPhone・iPad のダイアログでおたずねします。ダイアログには「あなたに合った広告を表示するために使います。許可しなくても、ゲームはそのまま遊べます。」と表示されます（端末の言語に合わせて、英語・中国語・韓国語・スペイン語・フランス語・ドイツ語でも表示します）。広告は、このダイアログ（下の同意の画面が表示される地域では、その画面も）に答えたあとで読み込みます。</li>
+<li>許可しなくても、ゲームの内容は何も変わりません（その場合は、興味に合わせない広告が表示されます）。広告ID（IDFA）は、トラッキングを許可した場合だけ使われます。</li>
+<li>許可するかどうかは、iPhone・iPad の「設定」→「プライバシーとセキュリティ」→「トラッキング」（iOS 15 では「プライバシー」→「トラッキング」）から、いつでも変えられます。</li>
+<li>欧州経済領域（EEA）・英国・スイスでは、タイトル画面が表示されているときに（はじめて遊ぶときは、チュートリアルのあと）、トラッキングのダイアログより先に、Google の広告に関する同意の画面を表示します（この画面で、広告のために端末へ情報を保存することに同意しなかった場合は、トラッキングの許可はおたずねしません）。同意しなくても、ゲームはそのまま遊べます。</li>
+<li>同意の画面で選んだ内容は、タイトル画面の「せってい」の「広告のプライバシー設定」から、いつでも変えられます（この項目は、同意が必要な地域の方にだけ表示されます）。</li>
+<li>本アプリの広告は、全年齢向けの内容（Google の区分で「G」）に限る設定にしています。</li>
+<li>通信ができないとき（機内モードなど）は、広告は表示されず、広告のための情報も送られません。ゲームはそのまま遊べます（リワード広告のボタンを押したときは「広告を読みこめませんでした」と表示されます）。</li>
+</ul>
+
+<h2>6. 外部に送信される情報の一覧</h2>
+<ul>
+<li><strong>送信先</strong>：Unity Technologies Inc.（Unity エンジンの診断の機能、アプリ内課金の部品 Unity IAP）</li>
+<li><strong>送信される情報</strong>：上の「2」に書いた、クラッシュ・エラー・性能の情報、アプリの起動や終了の記録、端末の情報と識別子、通信に伴う IP アドレス。購入のときは、上の「4」に書いた購入の情報</li>
+<li><strong>目的</strong>：不具合の調査と修正、購入の処理、Unity Technologies によるサービスの分析・改善</li>
+<li><strong>保存される場所</strong>：Unity Technologies のサーバー（利用者のお住まいの国・地域の外にある場合があります）</li>
+<li><strong>送信先のプライバシーポリシー</strong>：<a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+</ul>
+<ul>
+<li><strong>送信先</strong>：Google LLC（Google AdMob、Google User Messaging Platform）※「広告をなくす」を購入した場合は、次の起動から送信しません</li>
+<li><strong>送信される情報</strong>：上の「3」に書いた情報</li>
+<li><strong>目的</strong>：広告の配信・効果の測定・不正の防止・分析、同意の管理</li>
+<li><strong>保存される場所</strong>：Google のサーバー（利用者のお住まいの国・地域の外にある場合があります）</li>
+<li><strong>送信先のプライバシーポリシー</strong>：<a href="https://policies.google.com/privacy?hl=ja">https://policies.google.com/privacy</a></li>
+</ul>
+<ul>
+<li><strong>送信先</strong>：Apple Inc.（App Store のアプリ内課金）※購入するとき、購入を復元するときのみ</li>
+<li><strong>送信される情報</strong>：購入する商品と、購入の手続きに必要な情報（Apple が受け取ります）</li>
+<li><strong>目的</strong>：購入と支払いの処理、購入の復元</li>
+<li><strong>送信先のプライバシーポリシー</strong>：<a href="https://www.apple.com/jp/legal/privacy/">https://www.apple.com/jp/legal/privacy/</a></li>
+</ul>
+<p>開発者は、Unity のゲームの分析のサービス（Unity Analytics）や、アクセス解析の部品を組みこんでいません。</p>
+<p>なお、iPhone・iPad の設定で利用者が「Appデベロッパと共有」をオンにしている場合は、Appleを通じて、個人を特定しない形のクラッシュレポートなどの診断情報が開発者に届くことがあります。これはAppleの仕組みによるもので、Appleのプライバシーポリシーに従って取り扱われます。</p>
+
+<h2>7. 情報の保存期間と削除</h2>
+<p>端末内のデータは、本アプリを削除すると消去されます（端末のバックアップから復元できる場合があります）。「広告をなくす」の購入は Apple アカウントに残るので、アプリを入れ直したあとも「購入を復元」で届けられます。アカウントがないため、開発者が利用者のデータを預かることはなく、開発者に削除を依頼していただく必要はありません。</p>
+<p>Unity Technologies・Google・Apple に送られた情報は、それぞれの会社が、同社のプライバシーポリシーと、同社の定める期間に従って保存・削除します。</p>
+
+<h2>8. 子どものプライバシー</h2>
+<p>本アプリは子ども向けに作ったアプリではありません（対象年齢は App Store の年齢制限のとおりです）。開発者は、子どもを含むすべての利用者に、氏名や連絡先など本人を特定する情報を求めません。広告は、全年齢向けの内容（G）に限る設定にしています。</p>
+
+<h2>9. 不適切な広告の報告とお問い合わせ</h2>
+<p>不適切な広告が表示されたときは、広告の「i」のマークから報告するか、下のメールでお知らせください。</p>
+<p>EnkanaGames<br>メール：<a href="mailto:enkanagames@gmail.com">enkanagames@gmail.com</a></p>
+<p>お問い合わせのメールでいただいたメールアドレスや内容は、お返事と、不具合の調査のためだけに使い、ほかの目的には使いません。</p>
+
+<h2>10. 本ポリシーの変更</h2>
+<p>本ポリシーを変更する場合は、このページでお知らせします。情報の取り扱いが変わる機能を追加するときは、その機能を含むアップデートの公開前に本ポリシーを改定します。</p>
+
+<section class="en" id="en" lang="en">
+<h1>インクスイーパー (INKSWEEPER) Privacy Policy</h1>
+<p class="date">Effective: December 10, 2026</p>
+<p>This policy describes how EnkanaGames (“the developer”) handles information in the iPhone and iPad game “INKSWEEPER” (Japanese name インクスイーパー, “the app”). You can also open this policy from the “Privacy Policy” button on the Credits card in the app (the Credits button on the title screen).</p>
+
+<h2>1. Information the app collects</h2>
+<p>Through the app, the developer does not collect information that tells who you are, such as your name, email address, contacts or photos. The app has no registration, sign-in, ranking or features for interacting with other players, and it does not connect to any server of the developer for the game.</p>
+<p>The following information is stored only on your device. It is never sent to the developer:</p>
+<ul>
+<li>Settings (sound, color shapes, dark mode, language, the board size you chose, the zoom of the large board, and whether you have seen How to Play and the tutorial)</li>
+<li>Records for each difficulty and board size (games played, clears, fastest clear time and current clear streak)</li>
+<li>The board you are in the middle of (so you can pick it up again with Continue)</li>
+<li>Boards made in advance on your device so that a new game can start right away</li>
+<li>The number of boards you have played (to decide when to show full-screen ads) and whether you have bought Remove Ads</li>
+</ul>
+<p>The only information the app sends outside is described in sections 2 (Unity engine diagnostics), 3 (advertising) and 4 (in-app purchases), and listed in section 6.</p>
+
+<h2>2. Diagnostics of the Unity engine</h2>
+<p>The app is built with the Unity engine and uses its diagnostics feature. This feature sends Unity Technologies crash information from when the app quit unexpectedly (including the last few log lines; sent the next time the app starts), error information, performance information (such as how fast the app runs) and records of the app starting and stopping, together with device information (such as model, OS version, language setting, and CPU, GPU and memory details) and identifiers used by Unity. It is used to find and fix problems.</p>
+<p>This information does not include anything that tells who you are, such as your name or email address. When the app communicates with Unity Technologies, its servers receive your IP address. The developer may look at the information collected by Unity Technologies to investigate problems.</p>
+
+<h2>3. Advertising</h2>
+<p>The app shows ads through Google AdMob, a service of Google LLC. In regions where the law requires consent (the European Economic Area, the UK and Switzerland), the app asks for it through Google’s User Messaging Platform (see section 5).</p>
+<p>The app shows three kinds of ads:</p>
+<ul>
+<li><strong>Banner ads</strong>: always shown in the strip at the very bottom of the screen (on the title screen, while playing and on the result card).</li>
+<li><strong>Full-screen ads (interstitial ads)</strong>: shown only when you leave a board with “New board” or “Title screen”, from the result card or from the “Paused” menu. They are not shown for the first 2 boards after you install the app, and are then shown every time from the 3rd board (at most once per board). They are never shown after the tutorial, at launch or during play.</li>
+<li><strong>Rewarded ads</strong> (ads such as videos that let you use a hint or undo when you watch them to the end): shown only when you tap the button for the 2nd or 3rd hint on a board, or “Watch an ad to undo” on the card after a loss. Whether to watch them is up to you.</li>
+</ul>
+<p>If you buy Remove Ads (section 4), banner and full-screen ads are no longer shown, and hints and undo work without ads. From the next time you start the app after buying, the app does not start the advertising component and sends no information for ads.</p>
+<p>To show ads, Google software built into the app may send the following information to Google:</p>
+<ul>
+<li>The advertising identifier (IDFA), only if you allow tracking</li>
+<li>The identifier for vendors (IDFV)</li>
+<li>Your IP address and the approximate location derived from it (around city level)</li>
+<li>Device information such as model, OS version and language</li>
+<li>Interactions such as app launches and ad views and taps</li>
+<li>Information about app performance and crashes</li>
+<li>Your choices in the consent screen for advertising (only in regions where it is shown)</li>
+</ul>
+<p>This information is used to deliver ads, measure their performance, prevent fraud and for analytics. If you allow tracking, you may see ads based on your interests (personalized ads); in the European Economic Area, the UK and Switzerland, this also follows your choices in the consent screen. The developer does not receive this information to identify you.</p>
+<p>For how Google handles this information, see:</p>
+<ul>
+<li><a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a></li>
+<li><a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use our services</a></li>
+</ul>
+
+<h2>4. In-app purchases</h2>
+<p>In the app you can buy “Remove Ads” (a one-time purchase; ¥300 in Japan) as an in-app purchase on the App Store. Apple handles the purchase and the payment. The developer does not receive payment information such as your card number, Apple ID or address.</p>
+<p>To confirm that a purchase is complete and deliver Remove Ads, the app reads the product type and the purchase record on your device and stores on your device that you have bought it. This information is not sent to the developer’s servers. After reinstalling the app or on a new iPhone or iPad, you can get the purchase made with the same Apple Account again with Settings → Remove Ads → Restore Purchase.</p>
+<p>The Unity component used for purchases (Unity IAP) sends, at each step of a purchase (when you tap to buy, when the purchase completes, and when it fails or is cancelled), the product type, name, price, currency, quantity and transaction ID, and Apple’s proof of purchase (the receipt and the signed transaction data, which include the App Store country or region), to Unity Technologies, together with the device information and identifiers described in section 2. Unity Technologies uses them to process purchases and to analyze and improve its service. Apple also handles purchase information under Apple’s privacy policy.</p>
+
+<h2>5. Tracking and your choices</h2>
+<ul>
+<li>Once, while the title screen is shown (when you play for the first time, after the tutorial), an iPhone or iPad dialog asks whether you allow tracking across apps and websites owned by other companies. The dialog says “Used to show ads that suit you. You can play the game as usual even if you don’t allow it.” (in the language of your device: Japanese, English, Chinese, Korean, Spanish, French or German). Ads are loaded only after you answer this dialog (and, in regions where it is shown, the consent screen below).</li>
+<li>If you don’t allow tracking, nothing in the game changes (you will see ads that are not based on your interests). The advertising identifier (IDFA) is used only if you allow tracking.</li>
+<li>You can change your choice at any time in Settings → Privacy &amp; Security → Tracking on your iPhone or iPad (on iOS 15: Settings → Privacy → Tracking).</li>
+<li>In the European Economic Area (EEA), the UK and Switzerland, the app shows Google’s consent screen for advertising while the title screen is shown (when you play for the first time, after the tutorial), before the tracking dialog (if, in that screen, you decline storing information on your device for ads, you are not asked about tracking). You can play the game the same way without giving consent.</li>
+<li>You can change your choices in the consent screen at any time with “Ad privacy settings” in Settings on the title screen. This item appears only for players in regions where consent is required.</li>
+<li>Ads in the app are limited to content suitable for all ages (Google’s “G” rating).</li>
+<li>When you are offline (for example in Airplane Mode), no ads are shown and no information for ads is sent. The game works the same (if you tap a rewarded-ad button, the app says it couldn’t load an ad).</li>
+</ul>
+
+<h2>6. Information sent outside the app</h2>
+<ul>
+<li><strong>Recipient</strong>: Unity Technologies Inc. (diagnostics of the Unity engine, and Unity IAP, the component used for in-app purchases)</li>
+<li><strong>Information sent</strong>: the crash, error and performance information, records of the app starting and stopping, device information and identifiers described in section 2, and the IP address that comes with the connection; when you make a purchase, the purchase information described in section 4</li>
+<li><strong>Purpose</strong>: finding and fixing problems, processing purchases, and analysis and improvement of the service by Unity Technologies</li>
+<li><strong>Where it is stored</strong>: servers of Unity Technologies (which may be outside your country or region)</li>
+<li><strong>Recipient’s privacy policy</strong>: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+</ul>
+<ul>
+<li><strong>Recipient</strong>: Google LLC (Google AdMob, Google User Messaging Platform). Not sent from the next launch after you buy Remove Ads</li>
+<li><strong>Information sent</strong>: the information listed in section 3</li>
+<li><strong>Purpose</strong>: delivering ads, measuring performance, preventing fraud, analytics and managing consent</li>
+<li><strong>Where it is stored</strong>: servers of Google (which may be outside your country or region)</li>
+<li><strong>Recipient’s privacy policy</strong>: <a href="https://policies.google.com/privacy?hl=en">https://policies.google.com/privacy</a></li>
+</ul>
+<ul>
+<li><strong>Recipient</strong>: Apple Inc. (in-app purchases on the App Store), only when you buy or restore a purchase</li>
+<li><strong>Information sent</strong>: the product you buy and the information needed for the purchase (received by Apple)</li>
+<li><strong>Purpose</strong>: processing the purchase and payment, and restoring purchases</li>
+<li><strong>Recipient’s privacy policy</strong>: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+</ul>
+<p>The developer has not added Unity’s game analytics service (Unity Analytics) or any web analytics component.</p>
+<p>If you have turned on “Share With App Developers” in the settings of your iPhone or iPad, Apple may provide the developer with crash reports and other diagnostic information that does not identify you. This is handled by Apple under Apple’s privacy policy.</p>
+
+<h2>7. Retention and deletion</h2>
+<p>Data stored on your device is erased when you delete the app (your device backup may be able to restore it). Your Remove Ads purchase stays with your Apple Account, so you can get it again with Restore Purchase after reinstalling. Because there are no accounts, the developer does not hold any of your data, so there is nothing to ask the developer to delete.</p>
+<p>Information sent to Unity Technologies, Google and Apple is kept and deleted by each company under its privacy policy and the periods it sets.</p>
+
+<h2>8. Children’s privacy</h2>
+<p>The app is not made specifically for children (its intended age is shown by its App Store age rating). The developer does not ask anyone, including children, for information that identifies them, such as a name or contact details. Ads are limited to content suitable for all ages (G).</p>
+
+<h2>9. Reporting inappropriate ads, and contact</h2>
+<p>If you see an inappropriate ad, please report it with the “i” mark on the ad, or let us know by email below.</p>
+<p>EnkanaGames<br>Email: <a href="mailto:enkanagames@gmail.com">enkanagames@gmail.com</a></p>
+<p>If you email us, we use your address and message only to reply to you and to investigate the issue.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>Any changes will be posted on this page. If we add features that change how information is handled, this policy will be revised before the update with those features is released.</p>
+</section>
+</main>
+</body>
+</html>
