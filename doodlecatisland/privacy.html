@@ -10,12 +10,13 @@
   ・v27 近くの友だちへ：NearUI.cs・NearBridge.cs・Plugins/iOS/NekoNear.mm。QR にはその場かぎりの合言葉だけ。MultipeerConnectivity で
     端末どうしが直接つながる（Bluetooth・Wi-Fi。インターネット・サーバーなし）。ファイルの中身は上と同じ。カメラは QR を読むときにも使う
     （画像は端末の中で QR を探すだけで、保存も送信もしない）。ローカルネットワークの許可の文は ShareBuildSteps.cs。
-  ・広告：Google Mobile Ads 11.7.0（AdMobAds.cs）。すべての広告のリクエストを子ども向け（AgeRestrictedTreatment.Child）、上限 G（MaxAdContentRating.G）。
-    ATT のダイアログは出さない（IDFA は使わない）。子ども向けの扱いなので、Google の決まりで同意の画面（UMP）は出さない（UMP は組みこんでいない）。
-    いつ出すか：Ads.cs と GameConfig.asset（バナー 5 分から・全画面 10 分から 4 分おき）、リワード＝バイト「こうこくを みる」1 日 3 回（GameManager.Jobs.cs）。
+  ・広告：Google Mobile Ads 11.7.0（AdMobAds.cs）。上限 G（MaxAdContentRating.G）。2026-12-22 にほかのゲームと同じにした（オーナー「他のと同じ仕様にして」、_ProjectRules の 06）：
+    子ども向けの扱いはしない。はじめて開いたとき、遊び始める前に 1 回、同意の画面（UMP。EEA・英国・スイスだけ）→ ATT のダイアログ（同意を断った人には出さない）。
+    ATT の文は IosPostBuild.cs の TrackingText（インクムシと同じ文）。同意はあとから「せってい」→「クレジット」の「広告のプライバシー設定」で変えられる（その地域の人にだけ出る。CreditsUI.cs）。
+    いつ出すか：Ads.cs と GameConfig.asset（バナー＝最初からどの画面でもいつも・全画面 5 分から 3 分おき。2026-12-22 オーナー）、リワード＝バイト「こうこくを みる」1 日 3 回（GameManager.Jobs.cs）。
   ・Unity エンジンの診断（ProjectSettings/UnityConnectSettings.asset の m_EngineDiagnosticsEnabled）は 2026-12-21 に 0（オフ）にした。Unity Analytics もオフ。
     だから Unity Technologies には何も送らない（FlashRush・Dial Number と同じ書き方）。オンにもどすときは、インクスイーパーの privacy.html の「2」を足す。
-  ・制定日は 2026-12-21（公開する日に合わせて変えてよい。日本語と英語の 2 か所）。
+  ・制定日は 2026-12-22（ATT と同意の画面を足した日。公開する日に合わせて変えてよい。日本語と英語の 2 か所）。
 -->
 <html lang="ja">
 <head>
@@ -28,7 +29,7 @@
 <main>
 <p class="back"><a href="index.html">← ねこのらくがきじま</a></p>
 <h1>ねこのらくがきじま プライバシーポリシー</h1>
-<p class="date">制定日：2026年12月21日　／　<a href="#en">English</a></p>
+<p class="date">制定日：2026年12月22日　／　<a href="#en">English</a></p>
 
 <p>EnkanaGames（以下「開発者」）は、iPhone・iPad向けゲームアプリ「ねこのらくがきじま」（以下「本アプリ」）における利用者の情報の取り扱いについて、以下のとおり定めます。本ポリシーは、本アプリの「せってい」→「クレジット」にある「プライバシーポリシー」のボタンからも開けます。</p>
 <p>本アプリは、小さなお子さまも遊べるように作っています。保護者の方は、お子さまといっしょにお読みください。</p>
@@ -73,31 +74,37 @@
 <p><strong>保護者の方へ：</strong>送ったファイルは、受け取った人の端末に残り、開発者は消すことができません。島を送るときは、お子さまといっしょに、よく知っている人にだけ送ってください。絵や手紙、名前に、本名や住所などを書かないよう、お声がけください。</p>
 
 <h2>4. 広告について</h2>
-<p>本アプリは、Google LLC の広告サービス「Google AdMob」で広告を表示します。小さなお子さまも遊ぶため、<strong>すべての広告のリクエストを「子ども向け」の扱い</strong>にして Google に送り、広告の内容も<strong>全年齢向け（Google の区分で「G」）</strong>に限る設定にしています。子ども向けの扱いのリクエストには、利用者の興味に合わせた広告（パーソナライズ広告）は表示されません。</p>
+<p>本アプリは、Google LLC の広告サービス「Google AdMob」で広告を表示します。広告の内容は<strong>全年齢向け（Google の区分で「G」）</strong>に限る設定にしています。また、法律で同意が必要な地域（欧州経済領域・英国・スイス）では、Google の同意管理の仕組み（User Messaging Platform）で、先に同意をうかがいます（くわしくは下の「5. トラッキングと、利用者が選べること」をご覧ください）。</p>
 <p>本アプリが表示する広告は、次の3つです。</p>
 <ul>
-<li><strong>バナー広告</strong>：画面のいちばん下の帯に表示します。島を歩いているときと、ねこと話しているときだけで、絵をかいているとき、まちづくりのとき、本や持ち物などの画面を開いているときは表示しません。本アプリをはじめて遊んでから5分たつまでは表示しません。</li>
-<li><strong>全画面広告</strong>：場面が切りかわるところ（船で島を行き来するとき、たんけんやともだちの島から帰るとき、まちづくり・おみせなどの画面を閉じたとき）だけ、「こうこくが でるよ」と知らせる紙を出してから表示します。本アプリをはじめて遊んでから10分たつまでは表示せず、そのあとも、前の全画面広告から（またはアプリを開いてから）4分以上あけます。</li>
+<li><strong>バナー広告</strong>：画面のいちばん下の帯に、いつも表示します。帯の場所はゲームの画面と重ならないように空けてあります。</li>
+<li><strong>全画面広告</strong>：場面が切りかわるところ（船で島を行き来するとき、たんけんやともだちの島から帰るとき、まちづくり・おみせなどの画面を閉じたとき）だけ、「こうこくが でるよ」と知らせる紙を出してから表示します。本アプリをはじめて遊んでから5分たつまでは表示せず、そのあとも、前の全画面広告から（またはアプリを開いてから）3分以上あけます。</li>
 <li><strong>リワード広告</strong>（最後まで見るとごほうびがもらえる動画などの広告）：バイトの「こうこくを みる」を押したときだけ表示します（1日3回まで）。最後まで見ると、4つの中から1つえらんだ材料がもらえます。見るかどうかは利用者が選べます。</li>
 </ul>
 <p>広告の表示のために、本アプリに組み込まれた Google のソフトウェアが、次の情報を Google に送信することがあります。</p>
 <ul>
+<li>広告ID（IDFA）：トラッキングを許可した場合のみ</li>
 <li>アプリごとの識別子（IDFV）</li>
 <li>IPアドレスと、そこから推定されるおおよその位置（市区町村程度）</li>
 <li>端末の機種、OS のバージョン、言語などの端末の情報</li>
 <li>アプリの起動や、広告の表示・タップなどの操作の情報</li>
 <li>アプリの動作やクラッシュに関する情報</li>
+<li>広告に関する同意の画面で選んだ内容（同意の画面が表示される地域のみ）</li>
 </ul>
-<p>本アプリは、広告ID（IDFA）を使いません。そのため、他社のアプリやWebサイトをまたいだトラッキングの許可をおたずねするダイアログも表示しません。</p>
-<p>これらの情報は、広告の配信、効果の測定、不正の防止、分析に使われます。Google は、子ども向けの扱いのリクエストについて、情報の使い方を制限します。開発者がこれらの情報を受け取って、利用者を特定することはありません。</p>
+<p>これらの情報は、広告の配信、効果の測定、不正の防止、分析に使われます。トラッキングを許可した場合は、利用者の興味に合わせた広告が表示されることがあります（欧州経済領域・英国・スイスでは、同意の画面で選んだ内容にも従います）。開発者がこれらの情報を受け取って、利用者を特定することはありません。</p>
 <p>Google による情報の取り扱いは、次のページをご覧ください。</p>
 <ul>
 <li><a href="https://policies.google.com/privacy?hl=ja">Google プライバシーポリシー</a></li>
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のパートナーのサイトやアプリを使用する際の Google によるデータ使用</a></li>
 </ul>
 
-<h2>5. 利用者が選べること</h2>
+<h2>5. トラッキングと、利用者が選べること</h2>
 <ul>
+<li>本アプリは、はじめて開いたとき、遊び始める前に一度だけ、他社のアプリやWebサイトをまたいだトラッキングを許可するかどうかを、iPhone・iPad のダイアログでおたずねします。ダイアログには「あなたに合った広告を表示するために使います。許可しなくても、ゲームはそのまま遊べます。」と表示されます。</li>
+<li>許可しなくても、ゲームの内容は何も変わりません（その場合は、興味に合わせない広告が表示されます）。広告ID（IDFA）は、トラッキングを許可した場合だけ使われます。</li>
+<li>許可したかどうかは、iPhone・iPad の「設定」→「プライバシーとセキュリティ」→「トラッキング」（iOS 15 では「プライバシー」→「トラッキング」）から、いつでも変えられます。</li>
+<li>欧州経済領域（EEA）・英国・スイスでは、トラッキングのダイアログより先に、Google の広告に関する同意の画面を表示します（その画面で、広告のために端末へ情報を保存することに同意しなかった場合は、トラッキングの許可はおたずねしません）。同意しなくても、ゲームはそのまま遊べます。選んだ内容によっては、広告を見られないことがあります（そのときは、バイトの「こうこくを みる」は出ません）。</li>
+<li>同意の画面で選んだ内容は、「せってい」→「クレジット」の「広告のプライバシー設定」から、いつでも変えられます（このボタンは、同意が必要な地域の方にだけ表示されます）。</li>
 <li>リワード広告は、「こうこくを みる」を押したときだけ表示します。見なくても、ゲームはそのまま遊べます（ほかのバイトや、島での採集でも材料は集まります）。</li>
 <li>全画面広告の前には、かならず「こうこくが でるよ」と知らせます。広告が閉じると、ゲームの続きにもどります。</li>
 <li>通信ができないとき（機内モードなど）は、広告は表示されず、広告のための情報も送られません。ゲームはそのまま遊べます（そのあいだは、バイトの「こうこくを みる」は出ません）。</li>
@@ -109,7 +116,7 @@
 <ul>
 <li><strong>送信先</strong>：Google LLC（Google AdMob）</li>
 <li><strong>送信される情報</strong>：上の「4」に書いた情報</li>
-<li><strong>目的</strong>：広告の配信・効果の測定・不正の防止・分析</li>
+<li><strong>目的</strong>：広告の配信・効果の測定・不正の防止・分析・広告に関する同意の管理</li>
 <li><strong>保存される場所</strong>：Google のサーバー（利用者のお住まいの国・地域の外にある場合があります）</li>
 <li><strong>送信先のプライバシーポリシー</strong>：<a href="https://policies.google.com/privacy?hl=ja">https://policies.google.com/privacy</a></li>
 </ul>
@@ -123,7 +130,7 @@
 
 <h2>8. 子どものプライバシー</h2>
 <p>本アプリは、小さなお子さまも遊べるように作っています（App Store の「キッズ」カテゴリのアプリではありません）。開発者は、子どもを含むすべての利用者に、氏名や連絡先など本人を特定する情報を求めません。本アプリの中で入れる名前や、かいた絵は、端末の中にだけ保存されます（利用者が島を送った場合をのぞきます。上の「3」）。</p>
-<p>広告は、すべてのリクエストを子ども向けの扱いにし、全年齢向けの内容（G）に限る設定にしています。パーソナライズ広告は表示されません。</p>
+<p>広告は、全年齢向けの内容（G）に限る設定にしています。はじめて開いたときに出るトラッキングのダイアログ（上の「5」）には、保護者の方がお答えください（許可しなくても、ゲームはそのまま遊べます）。</p>
 
 <h2>9. 不適切な広告の報告とお問い合わせ</h2>
 <p>不適切な広告が表示されたときは、広告の「i」のマークから報告するか、下のメールでお知らせください。</p>
@@ -135,7 +142,7 @@
 
 <section class="en" id="en" lang="en">
 <h1>Doodle Cat Island (ねこのらくがきじま) Privacy Policy</h1>
-<p class="date">Effective: December 21, 2026</p>
+<p class="date">Effective: December 22, 2026</p>
 <p>This policy describes how EnkanaGames (“the developer”) handles information in the iPhone and iPad game “ねこのらくがきじま” (Doodle Cat Island, “the app”). You can also open this policy from the “プライバシーポリシー” (Privacy Policy) button in “せってい” (Settings) → “クレジット” (Credits) in the app.</p>
 <p>The app is made so that young children can play it too. We ask parents and guardians to read this policy with their children.</p>
 
@@ -179,31 +186,37 @@
 <p><strong>For parents and guardians:</strong> a file you send stays on the recipient’s device, and the developer cannot delete it. Please send islands together with your child, and only to people you know well. Please remind your child not to write real names, addresses or similar information in drawings, letters or names.</p>
 
 <h2>4. Advertising</h2>
-<p>The app shows ads through Google AdMob, a service of Google LLC. Because young children play the app, <strong>every ad request is sent to Google with child-directed treatment</strong>, and ads are limited to <strong>content suitable for all ages (Google’s “G” rating)</strong>. Requests with child-directed treatment do not receive ads based on your interests (personalized ads).</p>
+<p>The app shows ads through Google AdMob, a service of Google LLC. Ads are limited to <strong>content suitable for all ages (Google’s “G” rating)</strong>. In regions where the law requires consent (the European Economic Area, the UK and Switzerland), the app first asks for it through Google’s User Messaging Platform (see section 5, “Tracking and your choices”).</p>
 <p>The app shows three kinds of ads:</p>
 <ul>
-<li><strong>Banner ads</strong>: in a strip at the very bottom of the screen, only while walking around the island or talking with cats — not while drawing, building the town, or while a book, the bag or another screen is open. Banners are not shown during the first 5 minutes after you start playing the app for the first time.</li>
-<li><strong>Full-screen ads</strong>: only where the scene changes anyway (sailing between islands, coming back from an expedition or a friend’s island, closing screens such as town building or the shop), always after a sheet saying “こうこくが でるよ” (an ad is coming). None are shown during the first 10 minutes of play, and after that at least 4 minutes pass after the previous full-screen ad (or after opening the app).</li>
+<li><strong>Banner ads</strong>: always shown in a strip at the very bottom of the screen. The strip is kept free so that it never covers the game.</li>
+<li><strong>Full-screen ads</strong>: only where the scene changes anyway (sailing between islands, coming back from an expedition or a friend’s island, closing screens such as town building or the shop), always after a sheet saying “こうこくが でるよ” (an ad is coming). None are shown during the first 5 minutes of play, and after that at least 3 minutes pass after the previous full-screen ad (or after opening the app).</li>
 <li><strong>Rewarded ads</strong> (video or other ads that give a reward when watched to the end): only when you press the “こうこくを みる” (watch an ad) job (up to 3 times a day). Watching to the end lets you pick one of four materials. You choose whether to watch.</li>
 </ul>
 <p>To show ads, Google software built into the app may send the following information to Google:</p>
 <ul>
+<li>The advertising identifier (IDFA), only if you allow tracking</li>
 <li>The identifier for vendors (IDFV)</li>
 <li>Your IP address and the approximate location derived from it (around city level)</li>
 <li>Device information such as model, OS version and language</li>
 <li>Your interactions with the app and ads, such as app launches, ad views and taps</li>
 <li>Information about app performance and crashes</li>
+<li>Your choices in the consent screen for advertising (only in regions where it is shown)</li>
 </ul>
-<p>The app does not use the advertising identifier (IDFA). For this reason it never shows the dialog asking to allow tracking across apps and websites owned by other companies.</p>
-<p>This information is used to deliver ads, measure their performance, prevent fraud and for analytics. Google restricts how it uses information from requests with child-directed treatment. The developer does not receive this information to identify you.</p>
+<p>This information is used to deliver ads, measure their performance, prevent fraud and for analytics. If you allow tracking, you may see ads based on your interests (personalized ads); in the European Economic Area, the UK and Switzerland, your choices in the consent screen also apply. The developer does not receive this information to identify you.</p>
 <p>For how Google handles this information, see:</p>
 <ul>
 <li><a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a></li>
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use our services</a></li>
 </ul>
 
-<h2>5. Your choices</h2>
+<h2>5. Tracking and your choices</h2>
 <ul>
+<li>When you open the app for the first time, before you start playing, an iPhone or iPad dialog asks once whether you allow tracking across apps and websites owned by other companies. The dialog says (in Japanese): “This is used to show ads that suit you. You can play the game the same way even if you don’t allow it.”</li>
+<li>If you don’t allow tracking, nothing in the game changes (you will see ads that are not based on your interests). The advertising identifier (IDFA) is used only if you allow tracking.</li>
+<li>You can change your choice at any time in your iPhone or iPad Settings → Privacy &amp; Security → Tracking (on iOS 15, Privacy → Tracking).</li>
+<li>In the European Economic Area (EEA), the UK and Switzerland, the app shows Google’s consent screen for advertising before the tracking dialog (if, in that screen, you decline storing information on your device for advertising, the app does not ask about tracking). You can play the game without consenting. Depending on your choices, ads may not be available (the “こうこくを みる” job then does not appear).</li>
+<li>You can change your choices in the consent screen at any time in “せってい” (Settings) → “クレジット” (Credits) → “広告のプライバシー設定” (Ad Privacy Settings). This button appears only for players in regions where consent is required.</li>
 <li>Rewarded ads appear only when you press “こうこくを みる”. You can play the game without them (other jobs and gathering on the islands also give materials).</li>
 <li>A full-screen ad is always announced first with “こうこくが でるよ”. When the ad closes, the game continues.</li>
 <li>When you are offline (for example in airplane mode), no ads are shown and no information is sent for advertising. The game works the same (the “こうこくを みる” job does not appear while offline).</li>
@@ -215,7 +228,7 @@
 <ul>
 <li><strong>Recipient</strong>: Google LLC (Google AdMob)</li>
 <li><strong>Information sent</strong>: the information listed in section 4</li>
-<li><strong>Purpose</strong>: delivering ads, measuring performance, preventing fraud and analytics</li>
+<li><strong>Purpose</strong>: delivering ads, measuring performance, preventing fraud, analytics and managing consent for ads</li>
 <li><strong>Where it is stored</strong>: Google’s servers (which may be outside your country or region)</li>
 <li><strong>Recipient’s privacy policy</strong>: <a href="https://policies.google.com/privacy?hl=en">https://policies.google.com/privacy</a></li>
 </ul>
@@ -229,7 +242,7 @@
 
 <h2>8. Children’s privacy</h2>
 <p>The app is made so that young children can play it too (it is not in the App Store Kids category). The developer does not ask anyone, including children, for information that identifies them, such as names or contact details. Names entered and drawings made in the app are stored only on the device (unless you send your island; see section 3).</p>
-<p>Every ad request uses child-directed treatment, and ads are limited to content suitable for all ages (G). Personalized ads are not shown.</p>
+<p>Ads are limited to content suitable for all ages (G). Parents and guardians, please answer the tracking dialog shown when the app is opened for the first time (section 5). The game works the same even if you don’t allow tracking.</p>
 
 <h2>9. Reporting inappropriate ads, and contact</h2>
 <p>If you see an inappropriate ad, please report it through the ad’s “i” mark or let us know by email below.</p>
