@@ -1,0 +1,310 @@
+<!doctype html>
+<!--
+  ポコもぐ のプライバシーポリシー（2026-12-21 の下書き。ゲームのコードと Project Settings を読んで書いた。書き方はインクムシ・インクスイーパーにそろえた）。
+  ・保存：PlayerPrefs（pokomogu.mute / place / combobook / body / look / rate / ratedmatch / wallet / pad）。端末の中だけ（Game/Purse.cs、Game/Profile.cs）。
+  ・アカウント：なし。クラウドへの保存と引き継ぎ（ID とパスワード）は 2026-12-21 に外した（インクムシと同じく、端末の中だけ）。
+    「オンライン」「友達と戦う」を始めるときだけ、Unity の名前のないアカウントに入る（Online/OnlineRoom.cs の SignIn）。名前の機能はない。
+  ・オンライン：Multiplayer Services（部屋さがしと中継）。相手とはじかにつながず中継を通る（Online/Link.cs）。相手に送るもの＝版・ルールの指紋・レート（だれとでも戦うときだけ）・始めの肉・顔とおめかし・会員か（友達戦の広告の判定だけに使う）・操作と試合の状態（Core/NetMatch.cs）。
+    だれとでも戦うときは、部屋にレート・受け入れる幅・版の印を書き、さがす人のアプリには部屋の主のプレイヤーIDも届く（Online/OnlineRoom.cs）。合言葉はそのまま送らず、SHA-256 の値を部屋の番号にする。
+  ・課金：Unity IAP 5.6.2。コイン3種（消耗型）と会員 pokomogu.pass.monthly（自動更新・1か月）。取引の番号（64件まで）と会員の期限は端末の wallet に入る。復元は会員だけ（iPhone はボタン）。
+  ・広告：AdMob と UMP。全画面は毎試合（結果のあと。前の全画面から20秒あける）と「自分を作る」で変えてメニューにもどったとき。バナーは戦っている画面のほか全部。リワードは出す場面なし。上限 G。子ども向けの指定はしていない。
+    会員は広告の部品・同意の確認・ATT を動かさない。ATT の文は日本語だけ（GoogleMobileAdsSettings.asset）。
+  ・Unity エンジンの診断はオン（UnityConnectSettings.asset の m_EngineDiagnosticsEnabled: 1）。Unity Analytics は組みこんでいない。
+  ・Android 版はまだ出していないので、iPhone・iPad だけを書いた（Android を出すときは、Google Play・広告ID（AAID）・購入の復元の書き方を足す）。
+  ・制定日は 2026-12-21（公開する日に合わせて変えてよい。日本語と英語の 2 か所）。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポコもぐ プライバシーポリシー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← ポコもぐ</a></p>
+<h1>ポコもぐ プライバシーポリシー</h1>
+<p class="date">制定日：2026年12月21日　／　<a href="#en">English</a></p>
+
+<p>EnkanaGames（以下「開発者」）は、iPhone・iPad向けゲームアプリ「ポコもぐ」（以下「本アプリ」）における利用者の情報の取り扱いについて、以下のとおり定めます。本ポリシーは、本アプリのタイトル画面の「クレジット」と、ショップの会員の案内にある「プライバシーポリシー」のボタンからも開けます。</p>
+
+<h2>1. 本アプリが集める情報</h2>
+<p>開発者は、本アプリで、氏名・メールアドレス・電話番号・写真など、利用者が誰か分かる情報を集めていません。本アプリには、名前やメールアドレスを入れる会員登録の画面はなく、プレイヤー名の機能もありません。ただし、下に書くとおり、匿名のプレイヤーIDや端末の ID など、この端末や利用者と結びつく情報は送られます。</p>
+<p>本アプリは、オンライン対戦のために、Unity Technologies の「Unity Gaming Services」（以下「UGS」）を使います。「オンライン」か「友達と戦う」を始めるときだけ、メールアドレスやパスワードを使わない匿名のアカウント（アプリが自動で作るもの）で UGS にサインインします。このとき、匿名のプレイヤーID（UGS の部品が自動で作るものです。画面には表示しません）が作られます。オンライン対戦の相手に届く情報は、下の「2」のとおりです。</p>
+<p>通信のときには、Unity Technologies のサーバーに IP アドレスが届きます。Unity Technologies は、IP アドレスからおおよその地域を推定することがあります。</p>
+<p>次の情報は、利用者の端末の中だけに保存されます。これらのうち、下の「2」〜「4」に書くもののほかは、端末の外に送りません。</p>
+<ul>
+<li>設定（音のオン・オフ、ボタンとスティックの位置と大きさ（縦持ち用・横持ち用））</li>
+<li>練習で選んだ戦場と、練習でできたコンボの印</li>
+<li>「自分を作る」で決めた顔・おめかし・体型と、オンライン対戦のレート（レートの変わる試合の途中でアプリが終わったときに、次の起動で負けとして数えるための印と相手のレートを含みます）</li>
+<li>持ち物：コインの数、持っている顔の部品・おめかし・テーマ、会員の期限と、次に会員のコインが届く日時、購入の取引ID（同じ購入を二重にお届けしないため。新しいもの64件まで）</li>
+<li>本アプリに組みこんだ Unity と Google の部品が保存する情報（匿名のプレイヤーID、サインインの状態、Unity が作るインストール ID、広告の同意の画面で選んだ内容など）</li>
+</ul>
+
+<h2>2. オンライン対戦</h2>
+<p>本アプリには、2つのオンライン対戦があります。「オンライン」（だれかと戦う。レートが変わります）と、「友達と戦う」（同じ合言葉を入れた人と戦う。レートは変わりません）です。コンピューターと戦う「CPUと戦う」と「練習」は、インターネットにつながっていなくても遊べ、対戦のための通信はしません。</p>
+<p>オンライン対戦では、UGS の対戦の機能（相手さがしと、通信の中継）を使います。本アプリは、相手の端末と直接つながらず、Unity Technologies の中継のサーバーを通して通信します。本アプリが、相手の端末に利用者の IP アドレスを送ることはありません。相手をさがしているあいだは、アプリが裏にあっても通信を続けます。</p>
+<p>対戦の相手の端末には、次の情報を送ります。</p>
+<ul>
+<li>顔の部品とおめかし、始めの肉の量（体型）。<strong>これらは相手の画面に表示されます。</strong></li>
+<li>レート（「オンライン」のときだけ。試合の前に「レート ○ 対 ○」と相手の画面にも表示されます。「友達と戦う」のときは送りません）</li>
+<li>会員（広告なし）かどうか（「友達と戦う」で、どちらかが会員なら2人とも全画面広告を出さないようにするためだけに使います。画面には表示しません）</li>
+<li>試合中の操作（動く・ジャンプ・殴る・投げるなど）と試合の状態、「もう一回」や「抜けた」の知らせ、本アプリのバージョンとルールの確認の値</li>
+<li>匿名のプレイヤーID（同じ試合にいる相手のアプリに届きます。画面には表示しません）</li>
+</ul>
+<p>本アプリには、名前やチャットなど、文字を送り合う機能はありません。相手の画面には「相手」とだけ表示されます。</p>
+<p>「オンライン」で相手をさがすときは、だれでも見つけられる対戦の部屋を UGS に作り、そこにレートと、受け入れるレートの幅、本アプリのバージョンの印を書きます。相手をさがしているほかの利用者のアプリは、これらと、部屋を作った人の匿名のプレイヤーIDを見ることができます（画面には表示しません）。2人そろうと、部屋は閉じます。</p>
+<p>「友達と戦う」の合言葉は、そのまま送りません。合言葉から計算した値（もとの合言葉にはもどせない値です）を、部屋の番号として UGS に送ります。同じ合言葉を入れた人どうしが、同じ部屋に入ります。ほかの人に推測されにくい合言葉を使ってください。</p>
+<p>レートは、利用者の端末で計算し、端末の中だけに保存します。ランキングはありません。</p>
+
+<h2>3. 持ち物の保存と、機種変更</h2>
+<p>本アプリには、アカウントの登録やログインの機能はなく、データを引き継ぐ機能もありません。コイン・持っている品・「自分を作る」で決めた顔と体型・レートは、利用者の端末の中だけに保存します。開発者のサーバーや UGS のクラウドには保存しません。</p>
+<p>そのため、本アプリを削除したり、端末のバックアップから復元せずに別の端末に替えたりすると、コインと持っている品は元にもどせません。会員は、同じ Apple アカウントなら、ショップの「購入を復元」で戻せます（下の「5」）。</p>
+
+<h2>4. Unity エンジンの診断と、サインインのときに送る情報</h2>
+<p>本アプリに組みこんだ Unity の部品は、UGS にサインインするたび（「オンライン」か「友達と戦う」を始めるとき）に、次の情報を Unity Technologies に送ります。Unity Technologies は、これらをサービスの提供と、利用状況の分析・サービスの改善に使います。</p>
+<ul>
+<li>端末の情報（機種、OS のバージョン、言語と地域の設定、CPU・GPU・メモリ・画面などの性能の情報、端末を起動してからの時間、脱獄などの改造の有無）</li>
+<li>端末やアプリの ID（Unity が作るインストール ID と、Apple がアプリの開発者ごとに用意する端末の ID（IDFV））と、上の匿名のプレイヤーID</li>
+<li>アプリのバージョン、アプリを入れた方法、サインインした日時などの、利用の記録</li>
+</ul>
+<p>さらに、本アプリは Unity エンジンの診断の機能を使っています。アプリが異常終了したときのクラッシュの情報（直前のログの数行を含み、次にアプリを起動したときに送ります）、エラーの情報、動作の速さなどの性能の情報、アプリの起動や終了の記録を、上の端末の情報と ID とともに、Unity Technologies に送ります（UGS へのサインインとは関係なく送ります。不具合を見つけて直すためです）。</p>
+
+<h2>5. アプリ内の購入について</h2>
+<p>本アプリでは、App Store のアプリ内課金で、次のものを購入できます。購入の手続きと支払いは、Apple が行います。開発者は、クレジットカードの番号・Apple ID・住所などの支払いに関する情報を受け取りません。</p>
+<ul>
+<li>コイン（3種類のパック。顔のセット・おめかし・テーマを手に入れるための、ゲーム内の通貨です）</li>
+<li>「ポコもぐ会員」（1か月ごとに自動で更新される定期購入。日本では月300円。会員のあいだは広告が出なくなり、入会した日とその後30日ごとに200コインが届きます）</li>
+</ul>
+<p>本アプリは、購入が完了したことを確かめて、買ったものをお届けするために、購入した商品の種類と取引ID、会員の期限を、端末の中で読み取り、端末の中だけに保存します。開発者のサーバーには送りません。</p>
+<p>購入の手続きに使う Unity の部品（Unity IAP）は、購入の各段階で、購入の情報を Unity Technologies に送ります。各段階とは、購入のボタンを押したとき、購入が完了したとき、購入できなかったときや取り消したときです。送る情報は、商品の種類・名前・価格・通貨・数量・取引ID、Apple が発行する購入の証明（レシートと、署名つきの取引のデータ。App Store の国・地域が入っています）、上の匿名のプレイヤーID・端末の ID・端末の情報です。Unity Technologies は、これらを購入の処理と、サービスの分析・改善に使います。Apple での購入の情報の取り扱いは、Apple のプライバシーポリシーに従います。</p>
+<p>会員は、同じ Apple アカウントなら、ショップの「購入を復元」で戻せます。コインと、コインで手に入れた品は、「購入を復元」では戻りません（上の「3」）。会員の解約は、iPhone・iPad の「設定」→ 自分の名前 →「サブスクリプション」から行えます（ショップの「定期購入の管理」からも開けます）。購入の取り消し（返金）は、Apple の手続きによります。</p>
+
+<h2>6. 広告について</h2>
+<p>本アプリは、Google LLC の広告サービス「Google AdMob」で広告を表示します。また、法律で同意が必要な地域（欧州経済領域・英国・スイス）では、Google の同意管理の仕組み（User Messaging Platform）で同意をおたずねします（くわしくは下の「7」をご覧ください）。</p>
+<p>本アプリが表示する広告は、次の2つです。</p>
+<ul>
+<li><strong>バナー広告</strong>：戦っている画面（試合中・一時停止中・練習中）のほかの、タイトルやショップ、結果などの画面に表示します（縦持ちでは画面の下のまんなか、横持ちでは左下）。</li>
+<li><strong>全画面広告</strong>：試合の結果を見たあと、「もう一回」「メニューへ」などを押して次へ進むときに表示します。また、「自分を作る」で顔などを変えてメニューにもどったときにも表示します。前の全画面広告から20秒たっていないとき、起動したとき、戦っている最中には表示しません。表示する前に「まもなく広告です」とお知らせします。「友達と戦う」で、どちらかが会員のときは、2人とも表示しません。</li>
+</ul>
+<p>「ポコもぐ会員」（上の「5」）のあいだは、広告を表示せず、広告の部品と、広告の同意の確認・トラッキングの許可のおたずねも動かしません（会員の期限が切れた直後、App Store で更新が確かめられるまでのあいだは、広告の部品が動くことがあります）。</p>
+<p>広告の表示のために、本アプリに組み込まれた Google のソフトウェアが、次の情報を Google に送信することがあります。</p>
+<ul>
+<li>広告ID（IDFA）：トラッキングを許可した場合のみ</li>
+<li>アプリごとの識別子（IDFV）</li>
+<li>IPアドレスと、そこから推定されるおおよその位置（市区町村程度）</li>
+<li>端末の機種、OS のバージョン、言語などの端末の情報</li>
+<li>アプリの起動や、広告の表示・タップなどの操作の情報</li>
+<li>アプリの動作やクラッシュに関する情報</li>
+<li>広告に関する同意の画面で選んだ内容（同意の画面が表示される地域のみ）</li>
+</ul>
+<p>これらの情報は、広告の配信、効果の測定、不正の防止、分析に使われます。トラッキングを許可した場合は、利用者の興味に合わせた広告（パーソナライズ広告）が表示されることがあります（欧州経済領域・英国・スイスでは、同意の画面で選んだ内容にも従います）。開発者がこれらの情報を受け取って、利用者を特定することはありません。</p>
+<p>Google による情報の取り扱いは、次のページをご覧ください。</p>
+<ul>
+<li><a href="https://policies.google.com/privacy?hl=ja">Google プライバシーポリシー</a></li>
+<li><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のパートナーのサイトやアプリを使用する際の Google によるデータ使用</a></li>
+</ul>
+
+<h2>7. トラッキングと、利用者が選べること</h2>
+<ul>
+<li>タイトル画面が表示されているときに一度だけ、他社のアプリやWebサイトをまたいだトラッキングを許可するかどうかを、iPhone・iPad のダイアログでおたずねします（先に試合を始めた場合は、次にタイトル画面にもどったとき）。ダイアログには「あなたに合った広告を表示するために使います。許可しなくても、ゲームはそのまま遊べます。」と表示されます。広告は、このダイアログ（下の同意の画面が表示される地域では、その画面も）に答えたあとで読み込みます。</li>
+<li>許可しなくても、ゲームの内容は何も変わりません（その場合は、興味に合わせない広告が表示されます）。広告ID（IDFA）は、トラッキングを許可した場合だけ使われます。</li>
+<li>許可するかどうかは、iPhone・iPad の「設定」→「プライバシーとセキュリティ」→「トラッキング」（iOS 15 では「プライバシー」→「トラッキング」）から、いつでも変えられます。</li>
+<li>欧州経済領域（EEA）・英国・スイスでは、タイトル画面が表示されているときに、トラッキングのダイアログより先に、Google の広告に関する同意の画面を表示します（この画面で、広告のために端末へ情報を保存することに同意しなかった場合は、トラッキングの許可はおたずねしません）。同意しなくても、ゲームはそのまま遊べます。</li>
+<li>同意の画面で選んだ内容は、タイトル画面の「設定」の「広告のプライバシー設定」から、いつでも変えられます（この項目は、同意が必要な地域の方にだけ表示されます）。</li>
+<li>本アプリの広告は、全年齢向けの内容（Google の区分で「G」）に限る設定にしています。</li>
+<li>通信ができないとき（機内モードなど）は、広告は表示されず、広告のための情報も、UGS への情報も送られません。「CPUと戦う」と「練習」は、そのまま遊べます。</li>
+</ul>
+
+<h2>8. 外部に送信される情報の一覧</h2>
+<ul>
+<li><strong>送信先</strong>：Unity Technologies Inc.（Unity Gaming Services：Authentication、Multiplayer（対戦の相手さがしと通信の中継）。アプリ内課金の部品 Unity IAP。Unity エンジンの診断の機能）</li>
+<li><strong>送信される情報</strong>：上の「1」〜「5」に書いた情報（匿名のプレイヤーID、対戦の部屋の情報と試合の通信、端末の情報と ID、利用の記録、購入の情報、クラッシュ・エラー・性能の情報など）と、通信に伴う IP アドレス</li>
+<li><strong>目的</strong>：オンライン対戦、購入の処理、不具合の調査、サービスの運用、Unity Technologies による利用状況の分析とサービスの改善</li>
+<li><strong>保存される場所</strong>：Unity Technologies のサーバー（利用者のお住まいの国・地域の外にある場合があります）</li>
+<li><strong>送信先のプライバシーポリシー</strong>：<a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+</ul>
+<ul>
+<li><strong>送信先</strong>：Google LLC（Google AdMob、Google User Messaging Platform）※ 会員のあいだは送信しません</li>
+<li><strong>送信される情報</strong>：上の「6. 広告について」に書いた情報</li>
+<li><strong>目的</strong>：広告の配信、効果の測定、不正の防止、分析、広告に関する同意の管理</li>
+<li><strong>保存される場所</strong>：Google のサーバー（利用者のお住まいの国・地域の外にある場合があります）</li>
+<li><strong>送信先のプライバシーポリシー</strong>：<a href="https://policies.google.com/privacy?hl=ja">https://policies.google.com/privacy</a></li>
+</ul>
+<ul>
+<li><strong>送信先</strong>：オンライン対戦の相手（ほかの利用者の端末）</li>
+<li><strong>送信される情報</strong>：上の「2」に書いた情報（顔とおめかし、体型、レート、会員かどうか、試合中の操作など）</li>
+<li><strong>目的</strong>：オンライン対戦</li>
+</ul>
+<ul>
+<li><strong>送信先</strong>：Apple Inc.（App Store のアプリ内課金）※ 購入するとき・購入を復元するときのみ</li>
+<li><strong>送信される情報</strong>：購入の手続きに必要な情報（Apple が利用者から直接受け取ります。開発者は支払いの情報を受け取りません）</li>
+<li><strong>目的</strong>：コインと会員の購入と支払い、会員の更新と復元</li>
+<li><strong>送信先のプライバシーポリシー</strong>：<a href="https://www.apple.com/jp/legal/privacy/">https://www.apple.com/jp/legal/privacy/</a></li>
+</ul>
+<p>開発者は、これらの送信先が、本ポリシーと同等以上の水準で利用者の情報を保護することを確認したうえで利用しています。</p>
+<p>本アプリはゲームエンジン「Unity」で開発しています。開発者は、Unity のゲームの分析のサービス（Unity Analytics）や、アクセス解析の部品を組みこんでいません（上の「4」「5」に書いた、Unity Technologies による利用状況の分析は行われます）。上に書いたもののほかに、Unity Technologies へデータを送ることはありません。</p>
+<p>なお、iPhone・iPad の設定で利用者が「Appデベロッパと共有」をオンにしている場合は、Appleを通じて、個人を特定しない形のクラッシュレポートなどの診断情報が開発者に届くことがあります。これはAppleの仕組みによるもので、Appleのプライバシーポリシーに従って取り扱われます。</p>
+
+<h2>9. 情報の保存期間と削除</h2>
+<p>端末内のデータは、本アプリを削除すると消去されます（端末のバックアップから復元できる場合があります）。</p>
+<p>UGS の匿名のアカウント（匿名のプレイヤーID）は、本アプリのサービスを続けているあいだ保存し、サービスを終えるときに削除します。本アプリを削除しても、UGS の匿名のアカウントは自動では消えません（本アプリを入れ直すと、新しい匿名のアカウントになります）。コイン・持っている品・会員の期限・顔・体型・レートは端末の中だけにあるので、本アプリを削除すると消え、元にもどせません（会員は、上の「5」のとおり「購入を復元」で戻せます。会員の定期購入そのものの解約は、Apple の手続きで行ってください）。</p>
+<p>UGS の匿名のアカウントの削除をご希望の場合は、下の「11」のメールアドレスに、件名を「データ削除の依頼」として、オンライン対戦をしたおおよその日時をお知らせください。該当するアカウントを確認でき次第、削除します（匿名のアカウントで、本アプリの中にプレイヤーIDを表示していないため、該当するアカウントを見つけられないことがあります）。</p>
+<p>サインインのときに送られる端末の情報と ID・利用の記録、対戦の部屋と通信の中継のための情報、Unity IAP で送られた情報、Unity エンジンの診断の機能で送られた情報は、Unity Technologies が、同社のプライバシーポリシーと、同社の定める期間に従って保存・削除します。</p>
+<p>広告のために Google に送られた情報は、Google のプライバシーポリシーに従って保存・削除されます。削除は、Google のプライバシーポリシーに書かれた方法でご依頼ください。</p>
+
+<h2>10. 子どものプライバシー</h2>
+<p>本アプリは子ども向けに作ったアプリではありません（対象年齢は App Store の年齢制限のとおりです）。開発者は、子どもを含む利用者に、氏名や連絡先など本人を特定する情報を求めません。オンライン対戦では、知らない人と戦うことがありますが、名前やチャットなど文字を送り合う機能はなく、相手に見えるのは上の「2」に書いた顔・体型・レートなどだけです。広告は、全年齢向けの内容（G）に限る設定にしています。アプリ内の購入は、保護者の方の「承認と購入のリクエスト」など、Apple の機能で制限できます。</p>
+
+<h2>11. 不適切な広告の報告とお問い合わせ</h2>
+<p>不適切な広告が表示されたときは、広告の「i」のマーク（AdChoices のマーク）などから Google に報告するか、見かけた日時と、どんな広告だったか（できればスクリーンショット）を、下のメールでお知らせください。</p>
+<p>EnkanaGames<br>メール：<a href="mailto:enkanagames@gmail.com">enkanagames@gmail.com</a></p>
+<p>お問い合わせのメールでいただいたメールアドレスや内容は、お返事と、不具合の調査・データの削除・広告の報告への対応のためだけに使い、ほかの目的には使いません。</p>
+
+<h2>12. 本ポリシーの変更</h2>
+<p>本ポリシーを変更する場合は、このページでお知らせします。情報の取り扱いが変わる機能を追加するときは、その機能を含むアップデートの公開前に本ポリシーを改定します。</p>
+
+<section class="en" id="en" lang="en">
+<h1>ポコもぐ (POKOMOGU) Privacy Policy</h1>
+<p class="date">Effective: December 21, 2026</p>
+<p>This policy describes how EnkanaGames (“the developer”) handles information in the iPhone and iPad game “ポコもぐ” (POKOMOGU, “the app”). You can also open this policy from the “Privacy Policy” button in Credits on the title screen, and from the membership card in the shop.</p>
+
+<h2>1. Information the app collects</h2>
+<p>Through the app, the developer does not collect information that tells who you are, such as your name, email address, phone number or photos. The app has no sign-up screen that asks for a name or email address, and it has no player names. However, as described below, information linked to this device or to you, such as an anonymous player ID and device identifiers, is sent.</p>
+<p>The app uses Unity Gaming Services (“UGS”) by Unity Technologies for online matches. Only when you start “Online” or “Play a Friend”, the app signs in to UGS with an anonymous account that the app creates automatically (without an email address or password). This creates an anonymous player ID (created by the UGS component; it is not shown on screen). What your opponent receives is described in section 2.</p>
+<p>When the app communicates, Unity Technologies’ servers receive your IP address. Unity Technologies may estimate your approximate region from it.</p>
+<p>The following is stored only on your device. Apart from what is described in sections 2 to 4, none of it leaves your device.</p>
+<ul>
+<li>Settings (sound on or off; the position and size of the buttons and stick, for portrait and landscape)</li>
+<li>The stage you chose in Practice, and marks for the combos you have done in Practice</li>
+<li>Your face, accessories and body size from “Make Yourself”, and your online rating (including a mark and your opponent’s rating while a rated match is in progress, so that a match left unfinished is counted as a loss the next time the app starts)</li>
+<li>Your items: number of coins; the face parts, accessories and themes you own; your membership expiry date and when your next membership coins arrive; and the transaction IDs of your purchases (up to the latest 64, so that the same purchase is never delivered twice)</li>
+<li>Information stored by the Unity and Google components built into the app (the anonymous player ID, sign-in state, an installation ID created by Unity, your choices in the consent screen for ads, and so on)</li>
+</ul>
+
+<h2>2. Online matches</h2>
+<p>There are two ways to play online: “Online” (play someone; your rating changes) and “Play a Friend” (play someone who entered the same password word; your rating does not change). “Play the CPU” and “Practice”, where you play against the computer, work without an internet connection and do not communicate for matches.</p>
+<p>Online matches use the match features of UGS (finding an opponent and relaying the connection). The app does not connect directly to your opponent’s device; it communicates through Unity Technologies’ relay servers. The app never sends your IP address to your opponent’s device. While it is looking for an opponent, it keeps communicating even if the app is in the background.</p>
+<p>The app sends the following to your opponent’s device:</p>
+<ul>
+<li>Your face parts and accessories, and your starting amount of meat (body size). <strong>These are shown on your opponent’s screen.</strong></li>
+<li>Your rating (in “Online” only; “rating ○ vs ○” is shown on both screens before the match. It is not sent in “Play a Friend”)</li>
+<li>Whether you are a member (no ads). It is used only so that, in “Play a Friend”, neither player sees full-screen ads if either of them is a member. It is not shown on screen.</li>
+<li>Your controls during the match (move, jump, punch, throw and so on), the state of the match, “one more” and “left” notices, and the app version and a value used to check the rules match</li>
+<li>Your anonymous player ID (received by the app of your opponent in the same match; it is not shown on screen)</li>
+</ul>
+<p>The app has no names, chat or any other way to send text to each other. Your opponent’s screen shows you only as “opponent”.</p>
+<p>When you look for an opponent in “Online”, the app creates a match room in UGS that anyone can find, and writes your rating, the range of ratings it accepts, and a mark for the app version in it. The apps of other players who are looking for an opponent can see these and the anonymous player ID of the player who created the room (not shown on screen). The room closes when two players are in.</p>
+<p>The password word for “Play a Friend” is never sent as it is. The app sends UGS a value calculated from the word (which cannot be turned back into the word) as the room number. Players who enter the same word get into the same room, so choose a word that is hard for others to guess.</p>
+<p>Your rating is calculated on your device and stored only on your device. There are no rankings.</p>
+
+<h2>3. Where your items are kept, and changing devices</h2>
+<p>The app has no sign-up, no login and no way to transfer your data. Your coins, the items you own, the face and body size you chose in “Make Yourself”, and your rating are stored only on your device. They are not stored on the developer’s servers or in the UGS cloud.</p>
+<p>So if you delete the app, or move to a new device without restoring from a backup, your coins and items cannot be recovered. The membership can be restored on the same Apple Account with “Restore Purchases” in the shop (section 5).</p>
+
+<h2>4. Unity engine diagnostics and information sent when signing in</h2>
+<p>Each time the app signs in to UGS (when you start “Online” or “Play a Friend”), the Unity components built into the app send the following to Unity Technologies, which uses it to provide its services and to analyze usage and improve its services:</p>
+<ul>
+<li>Device information (model, OS version, language and region settings, CPU, GPU, memory and screen details, time since the device started, and whether the device is jailbroken or otherwise modified)</li>
+<li>Device and app identifiers (an installation ID created by Unity and the identifier for vendors (IDFV) that Apple provides to each developer), and the anonymous player ID above</li>
+<li>Usage records such as the app version, how the app was installed, and when you signed in</li>
+</ul>
+<p>The app also uses the diagnostics feature of the Unity engine. It sends Unity Technologies crash information from when the app quit unexpectedly (including the last few log lines; sent the next time the app starts), error information, performance information (such as how fast the app runs) and records of the app starting and stopping, together with the device information and identifiers above. This is sent regardless of signing in to UGS, to find and fix problems.</p>
+
+<h2>5. In-app purchases</h2>
+<p>You can buy the following with in-app purchases on the App Store. Apple handles the purchase and the payment. The developer does not receive payment information such as your card number, Apple ID or address.</p>
+<ul>
+<li>Coins (three packs; an in-game currency used to get face sets, accessories and themes)</li>
+<li>“Pokomogu Membership” (an auto-renewing monthly subscription; ¥300 a month in Japan. While you are a member, no ads are shown, and 200 coins arrive on the day you join and every 30 days after that)</li>
+</ul>
+<p>To confirm that a purchase is complete and deliver what you bought, the app reads the product type, the transaction ID and the membership expiry date on your device, and stores them only on your device. They are not sent to the developer’s servers.</p>
+<p>The Unity component used for purchases (Unity IAP) sends purchase information to Unity Technologies at each step of a purchase: when you tap to buy, when the purchase completes, and when it fails or is cancelled. It sends the product type, name, price, currency, quantity and transaction ID; Apple’s proof of purchase (the receipt and the signed transaction data, which include the App Store country or region); and the anonymous player ID, device identifiers and device information above. Unity Technologies uses them to process purchases and to analyze and improve its service. Apple also handles purchase information under Apple’s privacy policy.</p>
+<p>Your membership can be restored on the same Apple Account with “Restore Purchases” in the shop. Coins and the items you got with coins are not restored this way (section 3). You can cancel the membership in Settings → your name → Subscriptions on your iPhone or iPad (also from “Manage subscription” in the shop). Refunds follow Apple’s procedure.</p>
+
+<h2>6. Advertising</h2>
+<p>The app shows ads through Google AdMob, a service of Google LLC. In regions where the law requires consent (the European Economic Area, the UK and Switzerland), the app asks for it through Google’s User Messaging Platform (see section 7).</p>
+<p>The app shows two kinds of ads:</p>
+<ul>
+<li><strong>Banner ads</strong>: shown on every screen except while you are fighting (during a match, when paused and in Practice), such as the title, the shop and the results (at the bottom center in portrait and the bottom left in landscape).</li>
+<li><strong>Full-screen ads (interstitial ads)</strong>: shown after you see the result of a match and move on with “One more”, “Menu” and so on, and when you return to the menu after changing your face or other things in “Make Yourself”. They are not shown within 20 seconds of the previous full-screen ad, at launch, or while you are fighting. The app tells you “An ad is coming” first. In “Play a Friend”, if either player is a member, neither player sees them.</li>
+</ul>
+<p>While you are a “Pokomogu Membership” member (section 5), the app shows no ads and does not start the advertising component, the consent check for ads, or the tracking request. (Right after your membership expires, the advertising component may start until the App Store confirms the renewal.)</p>
+<p>To show ads, Google software built into the app may send the following information to Google:</p>
+<ul>
+<li>The advertising identifier (IDFA), only if you allow tracking</li>
+<li>The identifier for vendors (IDFV)</li>
+<li>Your IP address and the approximate location derived from it (around city level)</li>
+<li>Device information such as model, OS version and language</li>
+<li>Interactions such as app launches and ad views and taps</li>
+<li>Information about app performance and crashes</li>
+<li>Your choices in the consent screen for advertising (only in regions where it is shown)</li>
+</ul>
+<p>This information is used to deliver ads, measure their performance, prevent fraud and for analytics. If you allow tracking, you may see ads based on your interests (personalized ads); in the European Economic Area, the UK and Switzerland, this also follows your choices in the consent screen. The developer does not receive this information to identify you.</p>
+<p>For how Google handles this information, see:</p>
+<ul>
+<li><a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a></li>
+<li><a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use our services</a></li>
+</ul>
+
+<h2>7. Tracking and your choices</h2>
+<ul>
+<li>Once, while the title screen is shown, an iPhone or iPad dialog asks whether you allow tracking across apps and websites owned by other companies (if you start a match first, it asks the next time you return to the title screen). The dialog says, in Japanese, “Used to show ads that suit you. You can play the game as usual even if you don’t allow it.” Ads are loaded only after you answer this dialog (and, in regions where it is shown, the consent screen below).</li>
+<li>If you don’t allow tracking, nothing in the game changes (you will see ads that are not based on your interests). The advertising identifier (IDFA) is used only if you allow tracking.</li>
+<li>You can change your choice at any time in Settings → Privacy &amp; Security → Tracking on your iPhone or iPad (on iOS 15: Settings → Privacy → Tracking).</li>
+<li>In the European Economic Area (EEA), the UK and Switzerland, the app shows Google’s consent screen for advertising while the title screen is shown, before the tracking dialog (if, in that screen, you decline storing information on your device for ads, you are not asked about tracking). You can play the game the same way without giving consent.</li>
+<li>You can change your choices in the consent screen at any time with “Ad privacy settings” in Settings on the title screen. This item appears only for players in regions where consent is required.</li>
+<li>Ads in the app are limited to content suitable for all ages (Google’s “G” rating).</li>
+<li>When you are offline (for example in Airplane Mode), no ads are shown, and no information is sent for ads or to UGS. You can still play “Play the CPU” and “Practice”.</li>
+</ul>
+
+<h2>8. Information sent outside the app</h2>
+<ul>
+<li><strong>Recipient</strong>: Unity Technologies Inc. (Unity Gaming Services: Authentication and Multiplayer (finding opponents and relaying matches); Unity IAP, the component used for in-app purchases; diagnostics of the Unity engine)</li>
+<li><strong>Information sent</strong>: the information described in sections 1 to 5 (the anonymous player ID, match room information and match traffic, device information and identifiers, usage records, purchase information, crash, error and performance information, and so on), and the IP address that comes with the connection</li>
+<li><strong>Purpose</strong>: online matches, processing purchases, investigating problems, running the service, and analysis and improvement of the service by Unity Technologies</li>
+<li><strong>Where it is stored</strong>: servers of Unity Technologies (which may be outside your country or region)</li>
+<li><strong>Recipient’s privacy policy</strong>: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+</ul>
+<ul>
+<li><strong>Recipient</strong>: Google LLC (Google AdMob, Google User Messaging Platform). Not sent while you are a member</li>
+<li><strong>Information sent</strong>: the information listed in section 6</li>
+<li><strong>Purpose</strong>: delivering ads, measuring performance, preventing fraud, analytics and managing consent</li>
+<li><strong>Where it is stored</strong>: servers of Google (which may be outside your country or region)</li>
+<li><strong>Recipient’s privacy policy</strong>: <a href="https://policies.google.com/privacy?hl=en">https://policies.google.com/privacy</a></li>
+</ul>
+<ul>
+<li><strong>Recipient</strong>: your opponent in an online match (another player’s device)</li>
+<li><strong>Information sent</strong>: the information described in section 2 (face and accessories, body size, rating, whether you are a member, your controls during the match and so on)</li>
+<li><strong>Purpose</strong>: online matches</li>
+</ul>
+<ul>
+<li><strong>Recipient</strong>: Apple Inc. (in-app purchases on the App Store), only when you buy or restore a purchase</li>
+<li><strong>Information sent</strong>: the information needed for the purchase (received by Apple directly from you; the developer does not receive payment information)</li>
+<li><strong>Purpose</strong>: purchase and payment of coins and the membership, and renewing and restoring the membership</li>
+<li><strong>Recipient’s privacy policy</strong>: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+</ul>
+<p>The developer uses these recipients after confirming that they protect your information to a standard at least equal to this policy.</p>
+<p>The app is built with the Unity engine. The developer has not added Unity’s game analytics service (Unity Analytics) or any web analytics component (Unity Technologies does analyze usage as described in sections 4 and 5). No other data is sent to Unity Technologies.</p>
+<p>If you have turned on “Share With App Developers” in the settings of your iPhone or iPad, Apple may provide the developer with crash reports and other diagnostic information that does not identify you. This is handled by Apple under Apple’s privacy policy.</p>
+
+<h2>9. Retention and deletion</h2>
+<p>Data stored on your device is erased when you delete the app (your device backup may be able to restore it).</p>
+<p>Your anonymous UGS account (anonymous player ID) is kept while the app’s service continues, and deleted when the service ends. Deleting the app does not delete it automatically (if you reinstall, you get a new anonymous account). Your coins, items, membership expiry, face, body size and rating exist only on your device, so they are erased when you delete the app and cannot be recovered (the membership can be restored with “Restore Purchases” as in section 5; cancel the subscription itself through Apple).</p>
+<p>To ask for deletion of your anonymous UGS account, email the address in section 11 with the subject “Data deletion request” and tell us roughly when you played online. We will delete it once we can identify it (the account is anonymous and the app does not show the player ID, so we may not be able to find it).</p>
+<p>The device information, identifiers and usage records sent when signing in, the information used for match rooms and relaying, the information sent by Unity IAP, and the information sent by the Unity engine’s diagnostics are kept and deleted by Unity Technologies under its privacy policy and the periods it sets.</p>
+<p>Information sent to Google for ads is kept and deleted under Google’s privacy policy. Please make deletion requests in the way described in Google’s privacy policy.</p>
+
+<h2>10. Children’s privacy</h2>
+<p>The app is not made specifically for children (its intended age is shown by its App Store age rating). The developer does not ask anyone, including children, for information that identifies them, such as a name or contact details. In online matches you may play against people you don’t know, but there are no names, chat or other ways to send text; your opponent sees only what is described in section 2, such as your face, body size and rating. Ads are limited to content suitable for all ages (G). In-app purchases can be restricted with Apple features such as Ask to Buy.</p>
+
+<h2>11. Reporting inappropriate ads, and contact</h2>
+<p>If you see an inappropriate ad, please report it to Google with the “i” mark (AdChoices) on the ad, or email us when you saw it and what the ad was (a screenshot helps).</p>
+<p>EnkanaGames<br>Email: <a href="mailto:enkanagames@gmail.com">enkanagames@gmail.com</a></p>
+<p>If you email us, we use your address and message only to reply to you, to investigate the issue, to delete data, and to handle reports about ads.</p>
+
+<h2>12. Changes to this policy</h2>
+<p>Any changes will be posted on this page. If we add features that change how information is handled, this policy will be revised before the update with those features is released.</p>
+</section>
+</main>
+</body>
+</html>
