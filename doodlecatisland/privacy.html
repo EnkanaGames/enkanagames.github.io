@@ -7,6 +7,9 @@
   ・島の見せ合い：IslandFile.cs（.nekoshima）と ShareBridge.cs（iPhone の共有の画面）。開発者のサーバーは通らない。
     入るもの＝くさはら・そこにあるものと絵・住んでいる ともだち（自分でかいた ねこ）と名前・くさはらの名前・自分の絵・手がきの なふだ と 手紙・島の写真・島の番号・作った日・行った島の番号と日数。
     入らないもの＝最初の島（まち）、かばん、コイン、プレイヤーの名前、記録。
+  ・v27 近くの友だちへ：NearUI.cs・NearBridge.cs・Plugins/iOS/NekoNear.mm。QR にはその場かぎりの合言葉だけ。MultipeerConnectivity で
+    端末どうしが直接つながる（Bluetooth・Wi-Fi。インターネット・サーバーなし）。ファイルの中身は上と同じ。カメラは QR を読むときにも使う
+    （画像は端末の中で QR を探すだけで、保存も送信もしない）。ローカルネットワークの許可の文は ShareBuildSteps.cs。
   ・広告：Google Mobile Ads 11.7.0（AdMobAds.cs）。すべての広告のリクエストを子ども向け（AgeRestrictedTreatment.Child）、上限 G（MaxAdContentRating.G）。
     ATT のダイアログは出さない（IDFA は使わない）。子ども向けの扱いなので、Google の決まりで同意の画面（UMP）は出さない（UMP は組みこんでいない）。
     いつ出すか：Ads.cs と GameConfig.asset（バナー 5 分から・全画面 10 分から 4 分おき）、リワード＝バイト「こうこくを みる」1 日 3 回（GameManager.Jobs.cs）。
@@ -44,13 +47,21 @@
 <p>本アプリが外部に送る情報は、下の「4」（広告）に書いたものだけです。一覧は「6」にまとめています。</p>
 
 <h2>2. カメラについて</h2>
-<p>絵をかく画面で「かみに かいて とる」をえらぶと、紙にかいた絵をカメラで写して、ゲームの中の絵にできます。カメラを使うのはこのときだけで、はじめて使うときに、iPhone・iPad のダイアログでカメラの許可をおたずねします（「紙に描いた絵を撮影して、ゲームのキャラクターにするためにカメラを使います。」と表示されます）。</p>
-<p>写した画像は、端末の中で絵の部分だけを切りぬくために使い、写真そのものは保存しません。切りぬいた絵は、ほかの絵と同じように端末の中に保存されます。写真や切りぬいた絵を、開発者や第三者に送ることはありません（自分で島を送る場合は、下の「3」をご覧ください）。</p>
-<p>カメラを許可しなくても、指で絵をかいて、ゲームはそのまま遊べます。許可するかどうかは、iPhone・iPad の「設定」→「ねこのらくがきじま」→「カメラ」から、いつでも変えられます。</p>
+<p>本アプリがカメラを使うのは、次の2つのときだけです。はじめて使うときに、iPhone・iPad のダイアログでカメラの許可をおたずねします（「紙に描いた絵を撮影してゲームのキャラクターにするためと、友だちの島のQRコードを読むためにカメラを使います。」と表示されます）。</p>
+<ul>
+<li>絵をかく画面で「かみに かいて とる」をえらび、紙にかいた絵を写して、ゲームの中の絵にするとき</li>
+<li>「ともだち」→「しまを もらう」で、近くにいる友だちの画面に出たQRコードを読むとき（下の「3」）</li>
+</ul>
+<p>写した画像は、端末の中で絵の部分だけを切りぬくため、またはQRコードを探すためだけに使い、写真そのものは保存しません。切りぬいた絵は、ほかの絵と同じように端末の中に保存されます。カメラの画像や切りぬいた絵を、開発者や第三者に送ることはありません（自分で島を送る場合は、下の「3」をご覧ください）。</p>
+<p>カメラを許可しなくても、指で絵をかいて、ゲームはそのまま遊べます（島はファイルで受け取れます）。許可するかどうかは、iPhone・iPad の「設定」→「らくがきじま」→「カメラ」から、いつでも変えられます。</p>
 
 <h2>3. 島をともだちに見せる機能</h2>
-<p>「ともだち」→「しまを おくる」で、自分のくさはらの島を1つのファイル（拡張子 .nekoshima）にして、iPhone・iPad の共有の画面（AirDrop、メッセージ、メールなど）から送ることができます。送る相手と方法は、利用者がえらびます。ファイルは開発者のサーバーを通らず、開発者がファイルの中身を受け取ることもありません。</p>
-<p>ファイルには、次のものが入ります。</p>
+<p>「ともだち」→「しまを おくる」で、自分のくさはらの島を1つのファイル（拡張子 .nekoshima）にして、ともだちに送ることができます。送り方は次の2つです。どちらも、送る相手と方法は利用者がえらび、ファイルは開発者のサーバーを通らず、開発者がファイルの中身を受け取ることもありません。</p>
+<ul>
+<li><strong>近くにいる友だちに送る</strong>：送る側の画面に出るQRコードを、受け取る側が「しまを もらう」のカメラで読むと、2台のiPhone・iPadが Bluetooth と Wi-Fi で直接つながり、ファイルが届きます。インターネットやサーバーは使いません。QRコードには、その場かぎりの合言葉だけが入っていて、送る側は、その合言葉を知っている端末（QRコードを読んだ端末）としかつながりません。はじめて使うときに、iPhone・iPad が「ローカルネットワーク」の許可をおたずねします（「近くにいる友だちのiPhoneと、島のデータを直接やりとりするために使います。」と表示されます）。許可するかどうかは、「設定」→「らくがきじま」→「ローカルネットワーク」から、いつでも変えられます。</li>
+<li><strong>ファイルで送る</strong>：iPhone・iPad の共有の画面（AirDrop、メッセージ、メール、LINE など）から送ります。</li>
+</ul>
+<p>ファイルには、次のものが入ります（どちらの送り方でも同じです）。</p>
 <ul>
 <li>くさはらのようすと、そこに置いたもの・その絵</li>
 <li>くさはらに住んでいる、自分でかいたねこの絵と名前</li>
@@ -58,7 +69,7 @@
 <li>島の番号（本アプリが自動で作る、ばらばらの番号。島を見分けるためのもので、利用者や端末を見分けるものではありません）、ファイルを作った日、ともだちの島に行った日数</li>
 </ul>
 <p>最初の島（まち）のようす、持ち物、コイン、「せってい」で入れた名前、そのほかの記録は入りません。</p>
-<p>ともだちからもらったファイルは、「ともだち」→「しまを もらう」で開くと、端末の中に保存されます（60個まで）。もらった島は、ともだちのカードのごみばこのボタンで消せます。もらったファイルを、開発者やほかの人に送ることはありません。</p>
+<p>ともだちからもらった島は、端末の中に保存されます（60個まで）。もらった島は、ともだちのカードのごみばこのボタンで消せます。もらったファイルを、開発者やほかの人に送ることはありません。</p>
 <p><strong>保護者の方へ：</strong>送ったファイルは、受け取った人の端末に残り、開発者は消すことができません。島を送るときは、お子さまといっしょに、よく知っている人にだけ送ってください。絵や手紙、名前に、本名や住所などを書かないよう、お声がけください。</p>
 
 <h2>4. 広告について</h2>
@@ -142,13 +153,21 @@
 <p>The only information the app sends outside your device is described in section 4 (advertising). Section 6 lists it.</p>
 
 <h2>2. Camera</h2>
-<p>On the drawing screen, if you choose “かみに かいて とる” (draw on paper and take a picture), you can take a picture of a drawing on paper with the camera and use it in the game. This is the only time the app uses the camera. The first time, an iPhone/iPad dialog asks for camera access, explaining that the camera is used to photograph a drawing on paper and turn it into a game character.</p>
-<p>The camera image is used on your device only to cut out the drawing; the photo itself is not saved. The cut-out drawing is saved on your device like any other drawing. Neither the photo nor the drawing is sent to the developer or to third parties (unless you send your island yourself; see section 3).</p>
-<p>If you do not allow camera access, you can still draw with your finger and play the game as usual. You can change this at any time in iPhone/iPad Settings → ねこのらくがきじま → Camera.</p>
+<p>The app uses the camera only in these two cases. The first time, an iPhone/iPad dialog asks for camera access, explaining that the camera is used to photograph a drawing on paper and turn it into a game character, and to read the QR code of a friend’s island.</p>
+<ul>
+<li>On the drawing screen, when you choose “かみに かいて とる” (draw on paper and take a picture) to use a drawing on paper in the game</li>
+<li>With “ともだち” (Friends) → “しまを もらう” (receive an island), to read the QR code shown on the screen of a friend nearby (section 3)</li>
+</ul>
+<p>The camera image is used on your device only to cut out the drawing or to find the QR code; the photo itself is not saved. The cut-out drawing is saved on your device like any other drawing. Neither camera images nor drawings are sent to the developer or to third parties (unless you send your island yourself; see section 3).</p>
+<p>If you do not allow camera access, you can still draw with your finger and play the game as usual (and receive islands as files). You can change this at any time in iPhone/iPad Settings → らくがきじま → Camera.</p>
 
 <h2>3. Showing your island to friends</h2>
-<p>With “ともだち” (Friends) → “しまを おくる” (send my island), you can turn your grassland island into a single file (.nekoshima) and send it with the iPhone/iPad share sheet (AirDrop, Messages, Mail and so on). You choose whom to send it to and how. The file does not pass through the developer’s servers, and the developer does not receive its contents.</p>
-<p>The file contains:</p>
+<p>With “ともだち” (Friends) → “しまを おくる” (send my island), you can turn your grassland island into a single file (.nekoshima) and send it to a friend in one of two ways. Either way, you choose whom to send it to and how; the file does not pass through the developer’s servers, and the developer does not receive its contents.</p>
+<ul>
+<li><strong>To a friend nearby</strong>: when the receiving device reads the QR code shown on the sending device with “しまを もらう” (receive an island), the two iPhones/iPads connect directly over Bluetooth and Wi-Fi and the file is transferred. No internet connection or server is used. The QR code contains only a one-time word, and the sending device only connects to the device that knows it (the one that read the QR code). The first time, iPhone/iPad asks for “Local Network” access, explaining that it is used to exchange island data directly with a friend’s iPhone nearby. You can change this at any time in Settings → らくがきじま → Local Network.</li>
+<li><strong>As a file</strong>: send it with the iPhone/iPad share sheet (AirDrop, Messages, Mail, LINE and so on).</li>
+</ul>
+<p>The file contains (the same for both ways):</p>
 <ul>
 <li>Your grassland island, the things placed on it and their drawings</li>
 <li>The cats you drew that live there, with their names</li>
@@ -156,7 +175,7 @@
 <li>The island’s number (a random number made by the app to tell islands apart; it does not identify you or your device), the date the file was made, and how many days you visited friends’ islands</li>
 </ul>
 <p>Your first island (the town), items, coins, the name entered in Settings and other records are not included.</p>
-<p>Files received from friends are saved on your device when you open them with “ともだち” → “しまを もらう” (receive an island), up to 60 islands. You can delete a received island with the bin button on its card. Received files are never sent to the developer or to anyone else.</p>
+<p>Islands received from friends are saved on your device, up to 60 islands. You can delete a received island with the bin button on its card. Received files are never sent to the developer or to anyone else.</p>
 <p><strong>For parents and guardians:</strong> a file you send stays on the recipient’s device, and the developer cannot delete it. Please send islands together with your child, and only to people you know well. Please remind your child not to write real names, addresses or similar information in drawings, letters or names.</p>
 
 <h2>4. Advertising</h2>
