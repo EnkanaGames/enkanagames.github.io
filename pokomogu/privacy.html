@@ -1,18 +1,4 @@
 <!doctype html>
-<!--
-  ポコもぐ のプライバシーポリシー（2026-12-21 の下書き。ゲームのコードと Project Settings を読んで書いた。書き方はインクムシ・インクスイーパーにそろえた）。
-  ・保存：PlayerPrefs（pokomogu.mute / place / combobook / body / look / rate / ratedmatch / wallet / pad）。端末の中だけ（Game/Purse.cs、Game/Profile.cs）。
-  ・アカウント：なし。クラウドへの保存と引き継ぎ（ID とパスワード）は 2026-12-21 に外した（インクムシと同じく、端末の中だけ）。
-    「オンライン」「友達と戦う」を始めるときだけ、Unity の名前のないアカウントに入る（Online/OnlineRoom.cs の SignIn）。名前の機能はない。
-  ・オンライン：Multiplayer Services（部屋さがしと中継）。相手とはじかにつながず中継を通る（Online/Link.cs）。相手に送るもの＝版・ルールの指紋・レート（だれとでも戦うときだけ）・始めの肉・顔とおめかし・会員か（友達戦の広告の判定だけに使う）・操作と試合の状態（Core/NetMatch.cs）。
-    だれとでも戦うときは、部屋にレート・受け入れる幅・版の印を書き、さがす人のアプリには部屋の主のプレイヤーIDも届く（Online/OnlineRoom.cs）。合言葉はそのまま送らず、SHA-256 の値を部屋の番号にする。
-  ・課金：Unity IAP 5.6.2。コイン3種（消耗型）と会員 pokomogu.pass.monthly（自動更新・1か月）。取引の番号（64件まで）と会員の期限は端末の wallet に入る。復元は会員だけ（iPhone はボタン）。
-  ・広告：AdMob と UMP。全画面は毎試合（結果のあと。前の全画面から20秒あける）と「自分を作る」で変えてメニューにもどったとき。バナーは戦っている画面のほか全部。リワードは出す場面なし。上限 G。子ども向けの指定はしていない。
-    会員は広告の部品・同意の確認・ATT を動かさない。ATT の文は日本語だけ（GoogleMobileAdsSettings.asset）。
-  ・Unity エンジンの診断はオン（UnityConnectSettings.asset の m_EngineDiagnosticsEnabled: 1）。Unity Analytics は組みこんでいない。
-  ・Android 版はまだ出していないので、iPhone・iPad だけを書いた（Android を出すときは、Google Play・広告ID（AAID）・購入の復元の書き方を足す）。
-  ・制定日は 2026-12-21（公開する日に合わせて変えてよい。日本語と英語の 2 か所）。
--->
 <html lang="ja">
 <head>
 <meta charset="utf-8">

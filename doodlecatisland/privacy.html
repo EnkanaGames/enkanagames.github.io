@@ -1,23 +1,4 @@
 <!doctype html>
-<!--
-  ねこのらくがきじま のプライバシーポリシー（2026-12-21 の下書き。ゲームのコードと Project Settings を読んで書いた）。
-  ・保存：端末の中だけ（セーブのファイル、かいた絵の PNG、もらった島のフォルダー、PlayerPrefs の ads_played）。アカウント・ランキング・サーバーはない。
-  ・カメラ：「かみに かいて とる」のときだけ（Avatar/AvatarMaker.cs の WebCamTexture）。写真は端末の中で絵に切りぬき、写真そのものは保存しない。
-    カメラの許可の文は ProjectSettings の cameraUsageDescription「紙に描いた絵を撮影して、ゲームのキャラクターにするためにカメラを使います。」。
-  ・島の見せ合い：IslandFile.cs（.nekoshima）と ShareBridge.cs（iPhone の共有の画面）。開発者のサーバーは通らない。
-    入るもの＝くさはら・そこにあるものと絵・住んでいる ともだち（自分でかいた ねこ）と名前・くさはらの名前・自分の絵・手がきの なふだ と 手紙・島の写真・島の番号・作った日・行った島の番号と日数。
-    入らないもの＝最初の島（まち）、かばん、コイン、プレイヤーの名前、記録。
-  ・v27 近くの友だちへ：NearUI.cs・NearBridge.cs・Plugins/iOS/NekoNear.mm。QR にはその場かぎりの合言葉だけ。MultipeerConnectivity で
-    端末どうしが直接つながる（Bluetooth・Wi-Fi。インターネット・サーバーなし）。ファイルの中身は上と同じ。カメラは QR を読むときにも使う
-    （画像は端末の中で QR を探すだけで、保存も送信もしない）。ローカルネットワークの許可の文は ShareBuildSteps.cs。
-  ・広告：Google Mobile Ads 11.7.0（AdMobAds.cs）。上限 G（MaxAdContentRating.G）。2026-12-22 にほかのゲームと同じにした（オーナー「他のと同じ仕様にして」、_ProjectRules の 06）：
-    子ども向けの扱いはしない。はじめて開いたとき、遊び始める前に 1 回、同意の画面（UMP。EEA・英国・スイスだけ）→ ATT のダイアログ（同意を断った人には出さない）。
-    ATT の文は IosPostBuild.cs の TrackingText（インクムシと同じ文）。同意はあとから「せってい」→「クレジット」の「広告のプライバシー設定」で変えられる（その地域の人にだけ出る。CreditsUI.cs）。
-    いつ出すか：Ads.cs と GameConfig.asset（バナー＝最初からどの画面でもいつも・全画面 5 分から 3 分おき。2026-12-22 オーナー）、リワード＝バイト「こうこくを みる」1 日 3 回（GameManager.Jobs.cs）。
-  ・Unity エンジンの診断（ProjectSettings/UnityConnectSettings.asset の m_EngineDiagnosticsEnabled）は 2026-12-21 に 0（オフ）にした。Unity Analytics もオフ。
-    だから Unity Technologies には何も送らない（FlashRush・Dial Number と同じ書き方）。オンにもどすときは、インクスイーパーの privacy.html の「2」を足す。
-  ・制定日は 2026-12-22（ATT と同意の画面を足した日。公開する日に合わせて変えてよい。日本語と英語の 2 か所）。
--->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
