@@ -1,0 +1,5 @@
+# インクムシの本の「お知らせ」。ゲームがこのファイルを読んで出します（1.0.1 から）。
+# 1 行に 1 つ。欄の間はタブ。番号は前より大きい数で、使い回しません。日付は 2026-12 か 2026-12-21。
+# 足したら Tools/appstore/check_news.py で確かめてから上げます（AppStore/HOSTING_JP.md「お知らせを足すとき」）。
+id	date	ja	en	zh-Hans	zh-Hant	ko	es	fr	de
+2	2026-12	iOS版を配信開始しました。	The iOS version is now available.	iOS版现已上线。	iOS版現已上架。	iOS 버전 서비스를 시작했습니다.	Ya está disponible la versión para iOS.	La version iOS est maintenant disponible.	Die iOS-Version ist jetzt erhältlich.
