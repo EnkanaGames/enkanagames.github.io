@@ -38,6 +38,13 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 .btn { display: inline-block; min-height: 46px; padding: 0 14px; border: 12px solid transparent; border-width: 5px 12px; border-image: url(img/button.webp) 14 24 fill / 8px 14px stretch; font: 700 18px/34px "Kaisei Decol", "Kaisei Opti", serif; text-align: center; text-decoration: none; }
 .btn.go { border-image-source: url(img/button_go.webp); }
 .btn:active { transform: scale(.97); }
+.btn.app { --s: min(20px, 4.7vw); display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 60px; max-width: 100%; padding: 2px 2px 2px 0; font-size: var(--s); line-height: 1.25; text-align: left; white-space: nowrap; }
+.btn.app img { width: 2.4em; height: 2.4em; border-radius: .52em; }
+.btn.app small { display: block; font: 700 max(.64em, 10px)/1.4 "Kaisei Opti", serif; }
+.card .app { margin-top: 8px; }
+#title .app { --s: min(20px, 5vw); min-height: 68px; margin: 6px 0 2px; }
+:lang(en) .btn.app { --s: min(19px, 4.3vw); }
+:lang(en) #title .app { --s: min(19px, 4.6vw); }
 .link { display: inline-block; padding: 8px 6px; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .ink { font-weight: 700; padding: 0 .12em; background: linear-gradient(transparent 65%, var(--tone) 65%, var(--tone) 97%, transparent 97%); }
@@ -76,7 +83,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 .pop .thanks { width: 132px; height: 116px; object-fit: contain; }
 .pop p { margin: 4px 0; }
 .pop p:not(.small) { font-size: 15.5px; }
-.stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 4px; margin: 8px 0 4px; }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 4px; margin: 8px 0 4px; }
 .stages button { display: grid; justify-items: center; font-size: 10.5px; white-space: nowrap; line-height: 1.2; color: var(--soft); align-content: start; }
 .stages button b { display: grid; place-items: center; width: 54px; height: 63px; margin-bottom: 3px; background: url(img/tiles.webp) calc(var(--n) * 100% / 7) 0 / 800% 100%; font: 700 21px/1 "Kaisei Decol", serif; color: var(--ink); filter: drop-shadow(0 0 1px #7b6d5f); }
 .stages button i { font-style: normal; }
@@ -84,6 +91,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 .stages .next b { filter: drop-shadow(0 0 1px #7b6d5f) drop-shadow(0 0 5px #f0a03c); animation: nod 1.6s ease-in-out infinite; }
 @keyframes nod { 50% { transform: translateY(-4px); } }
 
+@media (max-height: 700px) { .card .app { min-height: 52px; margin-top: 4px; } .card .row { margin-top: 4px; } }
 @media (max-height: 600px) {
   #hud { height: 52px; gap: 8px; } #hud .where b { font-size: 17px; } #hud .venn { width: 50px; height: 50px; }
   .card { font-size: 14.5px; line-height: 1.45; } .paper { border-width: 10px; }
@@ -92,9 +100,12 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 @media (min-aspect-ratio: 13/10) and (max-height: 600px) {
   #hud { gap: 5px; } #hud .where b { font-size: 15px; } #hud button { width: 42px; }
   #title { flex-direction: row; } #title > div { display: flex; flex-direction: column; align-items: center; width: 50%; margin: auto 0; } #title .hero { flex: none; height: 110px; } .logo.long span { width: 42px; height: 49px; font-size: 21px; }
+  .card .app { --s: min(18px, 2.1vw); min-height: 52px; } #title .app { --s: min(20px, 2.6vw); min-height: 60px; }
+  :lang(en) .card .app { --s: min(17px, 1.9vw); } :lang(en) #title .app { --s: min(19px, 2.35vw); }
   #side { left: 0; width: 46%; transform: none; padding-left: max(12px, env(safe-area-inset-left)); }
 }
 @media (min-width: 700px) and (min-height: 760px) { .card { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; } }
-@media (max-width: 374px) { .pop .btn { font-size: 16px; } .card, .pop p:not(.small) { font-size: 15px; } }
-@media (max-width: 350px) { #hud { gap: 5px; } #hud .where b { font-size: 16px; } #hud button { width: 42px; } }
+@media (max-width: 374px) { .pop .btn:not(.app) { font-size: 16px; } .card, .pop p:not(.small) { font-size: 15px; } }
+@media (max-width: 600px) and (min-aspect-ratio: 13/10) { .card .app img { display: none; } .stages button b { width: 46px; height: 54px; } }
+@media (max-width: 350px) { .btn.app { --s: 4.2vw; } .stages button b { width: 50px; height: 58px; } .logo.long span { width: 43px; height: 50px; font-size: 21px; } #hud { gap: 5px; } #hud .where b { font-size: 16px; } #hud button { width: 42px; } }
