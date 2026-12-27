@@ -1,0 +1,100 @@
+@font-face { font-family: "Kaisei Opti"; src: url(fonts/opti-medium.woff) format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kaisei Opti"; src: url(fonts/opti-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Kaisei Decol"; src: url(fonts/decol-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+:root { --ink: #2A2433; --soft: #6E6470; --paper: #FBF7EC; --c: #19B8E0; --m: #EC2F9E; --y: #F5D327; --b: #4A4FD6; --g: #149B52; --r: #EB5A1E; --k: #2A2433; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; background: #8D7F70; }
+body { position: fixed; inset: 0; color: var(--ink); font: 400 16px/1.6 "Kaisei Opti", "Hiragino Mincho ProN", "Yu Mincho", serif; -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+[hidden] { display: none !important; }
+button, a { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #4A4FD6; outline-offset: 2px; }
+
+#ground { position: absolute; inset: 0; background: linear-gradient(rgba(222, 215, 203, .92), rgba(222, 215, 203, .62) 90px, rgba(222, 215, 203, 0) 260px), url(img/ground.webp) 0 0 / 360px; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: 0; }
+#side { position: absolute; top: 0; left: 50%; width: min(100%, 560px); transform: translateX(-50%); padding: max(8px, env(safe-area-inset-top)) 12px 0; pointer-events: none; }
+#side > * { pointer-events: auto; }
+
+#hud { display: flex; align-items: center; gap: 10px; height: 60px; }
+#hud .venn { width: 58px; height: 58px; }
+#hud .where { flex: 1; min-width: 0; line-height: 1.25; }
+#hud .where b { display: block; white-space: nowrap; font: 700 19px/1.3 "Kaisei Decol", "Kaisei Opti", serif; }
+#hud .count { display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 18px; }
+#hud .count img { width: 28px; height: 28px; }
+#hud .count small { font-size: 13px; }
+#hud button { width: 48px; height: 52px; display: grid; place-items: center; }
+#hud button img { width: 42px; height: 42px; }
+#hud #bulb img { filter: drop-shadow(0 0 7px rgba(245, 211, 39, .95)); }
+
+.paper { border: 14px solid transparent; border-image: url(img/panel.webp) 22 fill / 14px stretch; }
+.card { margin-top: 4px; padding: 0 4px; font-size: 16px; line-height: 1.55; text-align: center; animation: drop .22s ease-out; }
+.card p { margin: 0; }
+.card h2 { margin: 0 0 2px; font: 700 22px/1.35 "Kaisei Decol", "Kaisei Opti", serif; }
+.gap { display: block; height: .5em; }
+.card .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.card .tap { margin-top: 4px; color: var(--soft); font-size: 14px; }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+.btn { display: inline-block; min-height: 46px; padding: 0 14px; border: 12px solid transparent; border-width: 5px 12px; border-image: url(img/button.webp) 14 24 fill / 8px 14px stretch; font: 700 18px/34px "Kaisei Decol", "Kaisei Opti", serif; text-align: center; text-decoration: none; }
+.btn.go { border-image-source: url(img/button_go.webp); }
+.btn:active { transform: scale(.97); }
+.link { display: inline-block; padding: 8px 6px; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.ink { font-weight: 700; padding: 0 .12em; background: linear-gradient(transparent 65%, var(--tone) 65%, var(--tone) 97%, transparent 97%); }
+.ink.c { --tone: rgba(25, 184, 224, .6); } .ink.m { --tone: rgba(236, 47, 158, .48); } .ink.y { --tone: rgba(245, 211, 39, .95); }
+.ink.b { --tone: rgba(74, 79, 214, .45); } .ink.g { --tone: rgba(20, 155, 82, .5); } .ink.r { --tone: rgba(235, 90, 30, .6); }
+.ink.k { --tone: rgba(42, 36, 51, .35); } .ink.w { --tone: #D9CFBC; }
+.ic { display: inline-block; width: 1.5em; height: 1.72em; margin: -.3em .08em; vertical-align: -.36em; background-repeat: no-repeat; position: relative; }
+.ic.tile { background-image: url(img/tiles.webp); background-size: 800% 100%; background-position-x: calc(var(--n) * 100% / 7); filter: drop-shadow(0 0 1px #6b5d50); }
+.ic.leaf { background-image: url(img/leaves.webp); background-size: 600% 100%; filter: drop-shadow(0 0 1px #4d5a35); }
+.ic.tile::after, .ic.leaf::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 296'%3E%3Cpath d='M128 34 L224 90 V206 L128 262 L32 206 V90 Z' fill='none' stroke='%232A2433' stroke-width='17' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100%; }
+.ic.leaf::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 296'%3E%3Cpath d='M128 18 L238 82 V214 L128 278 L18 214 V82 Z' fill='none' stroke='white' stroke-width='26' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ic.bug { width: 1.5em; height: 1.5em; margin: -.2em 0; vertical-align: -.36em; background: url(img/bugs.webp) calc(var(--n) * 50%) 60% / 390% auto; }
+.ic.fly { width: 1.7em; height: 1.7em; vertical-align: -.4em; background: url(img/butterflies.webp) calc(var(--n) * 100% / 7) 50% / 800% auto; }
+
+.screen { position: absolute; inset: 0; overflow: auto; background: #F3EFE3; display: flex; flex-direction: column; align-items: center; padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom)); text-align: center; animation: fade .25s; }
+@keyframes fade { from { opacity: 0; } }
+.logo { display: flex; justify-content: center; margin: 4px 0 0; }
+.logo span { width: 62px; height: 72px; margin: 0 -2px; display: grid; place-items: center; background: url(img/tiles.webp) calc(var(--n) * 100% / 7) 0 / 800% 100%; font: 700 30px/1 "Kaisei Decol", serif; }
+.logo span:nth-child(even) { transform: translateY(9px); }
+.logo.long span { width: 48px; height: 56px; font-size: 24px; }
+.tag { margin: 12px 0 0; font: 700 17px/1.4 "Kaisei Decol", "Kaisei Opti", serif; color: var(--soft); }
+#title > div { display: contents; }
+#title .hero { flex: 1 1 150px; min-height: 84px; max-height: 360px; width: 100%; object-fit: contain; margin: -4px 0; }
+.lead { margin: 0 0 4px; }
+#title h2 { margin: 4px 0 0; font: 700 21px/1.35 "Kaisei Decol", "Kaisei Opti", serif; }
+#title .stages { width: min(100%, 380px); }
+.screen .row, .pop .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin: 2px 0 0; }
+#title .link { padding: 6px; }
+.small { margin: 2px 0; font-size: 13px; line-height: 1.5; color: var(--soft); }
+
+.pop { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: 16px; background: rgba(42, 36, 51, .42); overflow: auto; animation: fade .2s; }
+.pop .paper { width: min(100%, 400px); padding: 4px 6px 8px; text-align: center; }
+.tally b { display: block; font: 700 27px/1.3 "Kaisei Decol", "Kaisei Opti", serif; color: var(--ink); }
+.pop h2 { margin: 0 0 6px; font: 700 25px/1.35 "Kaisei Decol", "Kaisei Opti", serif; }
+.pop .stack { display: grid; gap: 8px; margin-top: 8px; }
+.pop .thanks { width: 132px; height: 116px; object-fit: contain; }
+.pop p { margin: 4px 0; }
+.pop p:not(.small) { font-size: 15.5px; }
+.stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 4px; margin: 8px 0 4px; }
+.stages button { display: grid; justify-items: center; font-size: 10.5px; white-space: nowrap; line-height: 1.2; color: var(--soft); align-content: start; }
+.stages button b { display: grid; place-items: center; width: 54px; height: 63px; margin-bottom: 3px; background: url(img/tiles.webp) calc(var(--n) * 100% / 7) 0 / 800% 100%; font: 700 21px/1 "Kaisei Decol", serif; color: var(--ink); filter: drop-shadow(0 0 1px #7b6d5f); }
+.stages button i { font-style: normal; }
+.stages button.k b { color: var(--paper); }
+.stages .next b { filter: drop-shadow(0 0 1px #7b6d5f) drop-shadow(0 0 5px #f0a03c); animation: nod 1.6s ease-in-out infinite; }
+@keyframes nod { 50% { transform: translateY(-4px); } }
+
+@media (max-height: 600px) {
+  #hud { height: 52px; gap: 8px; } #hud .where b { font-size: 17px; } #hud .venn { width: 50px; height: 50px; }
+  .card { font-size: 14.5px; line-height: 1.45; } .paper { border-width: 10px; }
+  .lead { font-size: 14.5px; margin-bottom: 6px; } .logo span { width: 52px; height: 60px; font-size: 25px; } .tag { margin-top: 8px; }
+}
+@media (min-aspect-ratio: 13/10) and (max-height: 600px) {
+  #hud { gap: 5px; } #hud .where b { font-size: 15px; } #hud button { width: 42px; }
+  #title { flex-direction: row; } #title > div { display: flex; flex-direction: column; align-items: center; width: 50%; margin: auto 0; } #title .hero { flex: none; height: 110px; } .logo.long span { width: 42px; height: 49px; font-size: 21px; }
+  #side { left: 0; width: 46%; transform: none; padding-left: max(12px, env(safe-area-inset-left)); }
+}
+@media (min-width: 700px) and (min-height: 760px) { .card { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; } }
+@media (max-width: 374px) { .pop .btn { font-size: 16px; } .card, .pop p:not(.small) { font-size: 15px; } }
+@media (max-width: 350px) { #hud { gap: 5px; } #hud .where b { font-size: 16px; } #hud button { width: 42px; } }
